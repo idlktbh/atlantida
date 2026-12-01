@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -151,7 +151,7 @@
       <!-- Štítek souboru -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 font-mono-tech text-xs font-bold tracking-widest uppercase mb-5 shadow-lg">
         <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-        PREZENTACE.PPTX • INTERACTIVE EDITION
+        PRESENTATION.PPTX • INTERACTIVE EDITION
       </div>
 
       <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-4 leading-tight">
@@ -159,14 +159,14 @@
       </h1>
 
       <p class="text-slate-400 text-sm sm:text-base max-w-xl mb-9 leading-relaxed">
-        Interaktivní celoobrazovková prezentace se 3D pohybovými efekty, živou vizualizací Neuralink a animovaným počítadlem jmění.
+        Interactive fullscreen presentation featuring 3D motion effects, live Neuralink telemetry, and an animated wealth counter.
       </p>
 
       <!-- HLAVNÍ TLAČÍTKO PREZENTOVAT (MAGNETICKÉ + PULZUJÍCÍ) -->
       <div id="magnetic-wrap" class="relative inline-block mb-10">
         <button id="btn-present" class="btn-present-glow relative px-10 sm:px-14 py-5 sm:py-6 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-purple-600 hover:from-sky-400 hover:to-purple-500 text-white font-display font-black text-xl sm:text-2xl tracking-widest uppercase cursor-pointer border border-white/30 flex items-center gap-4 transition-transform duration-150">
           <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <span>PREZENTOVAT</span>
+          <span>PRESENT</span>
         </button>
       </div>
 
@@ -175,7 +175,7 @@
         <button onclick="startPresentationAt(0)" class="group p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 hover:border-sky-400/50 transition cursor-pointer">
           <div class="font-mono-tech text-[10px] text-sky-400 font-bold mb-1">SLIDE 01</div>
           <div class="font-display font-bold text-sm text-white group-hover:text-sky-300 transition">Elon Musk</div>
-          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Vesmírná vize & Inovace</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Space Vision & Innovation</div>
         </button>
 
         <button onclick="startPresentationAt(1)" class="group p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-400/50 transition cursor-pointer">
@@ -193,12 +193,12 @@
         <button onclick="startPresentationAt(3)" class="group p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-400/50 transition cursor-pointer">
           <div class="font-mono-tech text-[10px] text-amber-400 font-bold mb-1">SLIDE 04</div>
           <div class="font-display font-bold text-sm text-white group-hover:text-amber-300 transition">Thank you</div>
-          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Závěrečná warp scéna</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Final Warp Scene</div>
         </button>
       </div>
 
       <p class="mt-6 text-[11px] font-mono-tech text-slate-500">
-        Ovládání: Šipky / Mezerník / Kliknutí na PC • Swipe doleva/doprava na mobilu
+        Controls: Arrows / Space / Click on Desktop • Swipe Left/Right on Mobile
       </p>
     </div>
   </section>
@@ -217,15 +217,15 @@
     <div id="minimal-hud" class="hud-fade fixed top-4 right-4 z-30 flex items-center gap-2 bg-slate-950/60 backdrop-blur-md border border-white/10 rounded-full px-3.5 py-1.5 text-xs font-mono-tech text-slate-300">
       <span id="slide-counter" class="font-bold text-sky-300">01 / 04</span>
       <span class="text-slate-600">|</span>
-      <button id="btn-exit-fullscreen" title="Ukončit prezentaci (ESC)" class="hover:text-white text-slate-400 transition cursor-pointer flex items-center gap-1">
+      <button id="btn-exit-fullscreen" title="Exit presentation (ESC)" class="hover:text-white text-slate-400 transition cursor-pointer flex items-center gap-1">
         <span>✕</span>
-        <span class="hidden sm:inline">Ukončit</span>
+        <span class="hidden sm:inline">Exit</span>
       </button>
     </div>
 
     <!-- Spodní nenápadné šipky pro kliknutí/dotyk (mizí při nečinnosti) -->
     <div id="bottom-nav-hud" class="hud-fade fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 bg-slate-950/55 backdrop-blur-md border border-white/10 rounded-full px-4 py-2">
-      <button id="btn-prev" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 active:scale-90 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Předchozí slide">
+      <button id="btn-prev" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 active:scale-90 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Previous slide">
         ←
       </button>
       <div id="nav-dots" class="flex items-center gap-2 px-1">
@@ -234,7 +234,7 @@
         <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
         <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
       </div>
-      <button id="btn-next" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 active:scale-90 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Další slide">
+      <button id="btn-next" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 active:scale-90 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Next slide">
         →
       </button>
     </div>
@@ -256,7 +256,7 @@
           </h2>
 
           <p class="stagger-item stagger-3 font-display text-lg sm:text-2xl font-semibold text-sky-200/90 tracking-wide mb-6">
-            Vizionář • Technologický inovátor • Podnikatel
+            Visionary • Tech Innovator • Entrepreneur
           </p>
 
           <div class="stagger-item stagger-4 flex flex-wrap gap-2.5 text-xs font-mono-tech text-slate-300">
@@ -338,14 +338,14 @@
             <div class="text-2xl mb-2">🌍</div>
             <div class="font-mono-tech text-[11px] text-sky-400 uppercase font-bold mb-1">Origin</div>
             <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">Born in South Africa</h3>
-            <p class="text-xs text-slate-400 mt-1.5">Pretoria, South Africa • Od prvních programů až po globální technologické impérium.</p>
+            <p class="text-xs text-slate-400 mt-1.5">Pretoria, South Africa • From early coding projects to a global technology empire.</p>
           </div>
 
           <div class="stagger-item stagger-3 p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-400/50 transition">
             <div class="text-2xl mb-2">💡</div>
             <div class="font-mono-tech text-[11px] text-purple-400 uppercase font-bold mb-1">Role & Vision</div>
             <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">Entrepreneur, investor</h3>
-            <p class="text-xs text-slate-400 mt-1.5">Průkopník v oblasti elektromobility, umělé inteligence, kosmonautiky a neurotechnologií.</p>
+            <p class="text-xs text-slate-400 mt-1.5">Pioneer in electric vehicles, artificial intelligence, aerospace, and neurotechnology.</p>
           </div>
 
           <div class="stagger-item stagger-4 p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-emerald-400/50 transition">
@@ -465,11 +465,11 @@
         <div class="stagger-item stagger-4 flex flex-wrap items-center justify-center gap-4">
           <button id="btn-restart" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 active:scale-95 text-white font-display font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_30px_rgba(56,189,248,0.4)] transition cursor-pointer flex items-center gap-2">
             <span>↺</span>
-            <span>Spustit prezentaci znovu</span>
+            <span>Replay Presentation</span>
           </button>
 
           <button id="btn-home" class="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 font-display font-bold text-sm sm:text-base uppercase tracking-wider transition cursor-pointer">
-            Úvodní obrazovka
+            Home Screen
           </button>
         </div>
       </div>
