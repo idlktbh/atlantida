@@ -1,1103 +1,971 @@
 ```html
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CYBER DUEL 1v1 • ARENA</title>
+  <title>Elon Musk • Keynote Presentation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;700;800&display=swap');
+
+    :root {
+      --bg-void: #02040a;
+      --cyan-glow: #38bdf8;
+      --emerald-glow: #10b981;
+      --gold-glow: #fbbf24;
+      --purple-glow: #a855f7;
+    }
 
     * {
       box-sizing: border-box;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: none;
     }
 
-    body {
+    html, body {
       margin: 0;
-      background-color: #030712;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-void);
       color: #f8fafc;
       font-family: 'Inter', sans-serif;
       overflow: hidden;
-      width: 100vw;
-      height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
     }
 
     .font-mono-tech {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Pulzující efekt pro tlačítko QUEUE */
-    @keyframes queuePulse {
-      0%, 100% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.45), inset 0 0 15px rgba(6, 182, 212, 0.2); }
-      50% { box-shadow: 0 0 45px rgba(6, 182, 212, 0.8), inset 0 0 25px rgba(6, 182, 212, 0.4); }
+    /* 3D perspektiva pro karty */
+    .perspective-stage {
+      perspective: 1400px;
     }
 
-    .queue-btn-glow {
-      animation: queuePulse 2.2s infinite ease-in-out;
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
     }
 
-    @keyframes screenShake {
-      0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-10px, 8px); }
-      40% { transform: translate(10px, -8px); }
-      60% { transform: translate(-7px, -5px); }
-      80% { transform: translate(7px, 5px); }
+    /* Glassmorphism povrch karty */
+    .glass-surface {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.68), rgba(3, 7, 18, 0.85));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.18);
     }
 
-    .shake-arena {
-      animation: screenShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    /* Dynamický odlesk světla na kartě podle pozice kurzoru/náklonu */
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      mix-blend-mode: screen;
     }
 
-    /* Povolit psaní do inputu */
-    input {
-      user-select: text !important;
-      -webkit-user-select: text !important;
-      touch-action: auto !important;
+    /* Pulzující záře tlačítka PREZENTOVAT */
+    @keyframes presentPulse {
+      0%, 100% {
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.5), 0 0 70px rgba(168, 85, 247, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.25);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 50px rgba(56, 189, 248, 0.85), 0 0 110px rgba(168, 85, 247, 0.55), inset 0 0 25px rgba(255, 255, 255, 0.45);
+        transform: scale(1.03);
+      }
+    }
+
+    .btn-present-glow {
+      animation: presentPulse 2.6s infinite ease-in-out;
+    }
+
+    /* Kaskádové animace obsahu slidu */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(26px) scale(0.97);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide-active .stagger-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-active .stagger-1 { transition-delay: 0.08s; }
+    .slide-active .stagger-2 { transition-delay: 0.20s; }
+    .slide-active .stagger-3 { transition-delay: 0.32s; }
+    .slide-active .stagger-4 { transition-delay: 0.44s; }
+    .slide-active .stagger-5 { transition-delay: 0.56s; }
+
+    /* Jemná levitace prvků */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Světelný paprsek přejíždějící přes text */
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .shimmer-text {
+      background-size: 200% auto;
+      animation: textShimmer 4s linear infinite;
+    }
+
+    /* Skrývání HUD ovládacích prvků při nečinnosti ve fullscreenu */
+    .hud-fade {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .hud-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(10px);
     }
   </style>
 </head>
-<body class="relative flex items-center justify-center bg-[#030712]">
+<body class="relative overflow-hidden bg-[#02040a]">
 
-  <!-- HERNÍ PLÁTNO ARÉNY (Na pozadí i během aktivního duelu) -->
-  <canvas id="arena-canvas" class="fixed inset-0 w-full h-full block z-0"></canvas>
+  <!-- INTERAKTIVNÍ FULLSCREEN CANVAS (Hvězdy, Warp-Speed, Neuronové spoje, Dolarové částice) -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full block z-0 pointer-events-none"></canvas>
 
-  <!-- 1. OBRAZOVKA: MATCHMAKING (QUEUE + STATUS ?/2) -->
-  <div id="screen-queue" class="relative z-20 w-full max-w-md px-5 flex flex-col items-center text-center">
-    <div class="mb-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono-tech font-bold tracking-widest uppercase">
-      1v1 RANKED ARENA
-    </div>
-    <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-white mb-8 drop-shadow-[0_0_20px_rgba(6,182,212,0.5)]">
-      DAGGER DUEL
-    </h1>
-
-    <!-- HLAVNÍ TLAČÍTKO QUEUE -->
-    <button id="btn-queue" class="queue-btn-glow w-64 h-20 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 active:scale-95 transition-all text-white font-black text-2xl tracking-wider uppercase cursor-pointer border-2 border-cyan-300/60">
-      QUEUE
-    </button>
-
-    <!-- STATUS HRÁČŮ VE FRONTĚ (?/2) -->
-    <div class="mt-5 flex flex-col items-center">
-      <div id="queue-status-text" class="font-mono-tech text-xl font-extrabold text-cyan-300 tracking-wide">
-        Status: 0/2
+  <!-- =======================================================================
+       1. ÚVODNÍ OBRAZOVKA PŘED SPUŠTĚNÍM (PREZENTOVAT + NÁHLED SLIDŮ)
+       ======================================================================= -->
+  <section id="launcher-screen" class="relative z-20 w-full h-full flex flex-col items-center justify-center px-5 py-8 text-center overflow-y-auto">
+    <div class="max-w-3xl w-full flex flex-col items-center">
+      <!-- Štítek souboru -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 font-mono-tech text-xs font-bold tracking-widest uppercase mb-5 shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+        PREZENTACE.PPTX • INTERACTIVE EDITION
       </div>
-      <div id="queue-subtext" class="text-xs text-slate-400 mt-1">
-        Klikni na QUEUE pro vstup do online fronty
-      </div>
-    </div>
 
-    <!-- Okamžitý testovací režim 2/2 (pro vyzkoušení v jednom prohlížeči) -->
-    <div class="mt-10 pt-5 border-t border-slate-800/80 w-full flex flex-col items-center">
-      <button id="btn-instant-bot" class="px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold tracking-wide transition cursor-pointer">
-        ⚡ Rychlý test (Simulovat 2/2 hráčů hned)
-      </button>
-    </div>
-  </div>
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+        ELON <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400">MUSK</span>
+      </h1>
 
-  <!-- 2. OBRAZOVKA: VÝBĚR HERNÍHO JMÉNA (PO DOSAŽENÍ 2/2) -->
-  <div id="screen-name" class="hidden relative z-20 w-full max-w-md px-5">
-    <div class="bg-slate-950/90 backdrop-blur-xl border border-cyan-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
-      <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono-tech text-xs font-bold mb-3">
-        Status: 2/2 • ZÁPAS NALEZEN
-      </div>
-      <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">Zadej herní jméno</h2>
-      <p class="text-xs text-slate-400 mb-6">
-        Souboj na <span class="text-cyan-300 font-bold">10 hitů dýkou</span>. Zadej své jméno a vstup do arény.
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mb-9 leading-relaxed">
+        Interaktivní celoobrazovková prezentace se 3D pohybovými efekty, živou vizualizací Neuralink a animovaným počítadlem jmění.
       </p>
 
-      <input
-        id="input-nickname"
-        type="text"
-        maxlength="16"
-        placeholder="Tvoje přezdívka..."
-        class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border-2 border-slate-700 focus:border-cyan-400 focus:outline-none text-white font-bold text-center text-lg mb-3 transition"
-      />
-
-      <!-- Tajný indikátor pro rhvx0 -->
-      <div id="secret-weapon-badge" class="hidden mb-4 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/60 text-amber-300 text-xs font-mono-tech font-extrabold">
-        ☢️ DETEKOVÁN KÓD [rhvx0] • VÝBAVA: GIGANTICKÝ ONE-SHOT BLASTER!
+      <!-- HLAVNÍ TLAČÍTKO PREZENTOVAT (MAGNETICKÉ + PULZUJÍCÍ) -->
+      <div id="magnetic-wrap" class="relative inline-block mb-10">
+        <button id="btn-present" class="btn-present-glow relative px-10 sm:px-14 py-5 sm:py-6 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-purple-600 hover:from-sky-400 hover:to-purple-500 text-white font-display font-black text-xl sm:text-2xl tracking-widest uppercase cursor-pointer border border-white/30 flex items-center gap-4 transition-transform duration-150">
+          <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>PREZENTOVAT</span>
+        </button>
       </div>
 
-      <button id="btn-ready" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 active:scale-95 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-cyan-500/25 transition cursor-pointer">
-        PŘIPRAVIT SE DO DUELU
-      </button>
+      <!-- Náhled 4 slidů z prezentace -->
+      <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+        <button onclick="startPresentationAt(0)" class="group p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 hover:border-sky-400/50 transition cursor-pointer">
+          <div class="font-mono-tech text-[10px] text-sky-400 font-bold mb-1">SLIDE 01</div>
+          <div class="font-display font-bold text-sm text-white group-hover:text-sky-300 transition">Elon Musk</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Vesmírná vize & Inovace</div>
+        </button>
 
-      <div id="waiting-opponent-msg" class="hidden mt-4 text-xs font-mono-tech text-amber-300 animate-pulse">
-        ⏳ Čekání na potvrzení jména druhého hráče...
+        <button onclick="startPresentationAt(1)" class="group p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-400/50 transition cursor-pointer">
+          <div class="font-mono-tech text-[10px] text-purple-400 font-bold mb-1">SLIDE 02</div>
+          <div class="font-display font-bold text-sm text-white group-hover:text-purple-300 transition">Basic info</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Neuralink & 3 Companies</div>
+        </button>
+
+        <button onclick="startPresentationAt(2)" class="group p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-400/50 transition cursor-pointer">
+          <div class="font-mono-tech text-[10px] text-emerald-400 font-bold mb-1">SLIDE 03</div>
+          <div class="font-display font-bold text-sm text-white group-hover:text-emerald-300 transition">Net worth</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Over 800B $ • 1 Trillion</div>
+        </button>
+
+        <button onclick="startPresentationAt(3)" class="group p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-400/50 transition cursor-pointer">
+          <div class="font-mono-tech text-[10px] text-amber-400 font-bold mb-1">SLIDE 04</div>
+          <div class="font-display font-bold text-sm text-white group-hover:text-amber-300 transition">Thank you</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">Závěrečná warp scéna</div>
+        </button>
       </div>
+
+      <p class="mt-6 text-[11px] font-mono-tech text-slate-500">
+        Ovládání: Šipky / Mezerník / Kliknutí na PC • Swipe doleva/doprava na mobilu
+      </p>
     </div>
-  </div>
+  </section>
 
-  <!-- 3. HERNÍ HUD & MOBILNÍ / DESKTOP OVLÁDÁNÍ -->
-  <div id="screen-hud" class="hidden fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-3 sm:p-5">
-    
-    <!-- Horní lišta s HP obou hráčů (10 dílků) -->
-    <div class="w-full max-w-4xl mx-auto flex items-center justify-between gap-3 bg-slate-950/80 backdrop-blur-md border border-slate-800 rounded-2xl px-4 py-2.5 shadow-xl">
-      <!-- Hráč 1 (Ty) -->
-      <div class="flex-1">
-        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold mb-1">
-          <span id="hud-my-name" class="text-cyan-300 truncate">Ty</span>
-          <span id="hud-my-hp-text" class="font-mono-tech text-white">10/10 HP</span>
+  <!-- =======================================================================
+       2. CLEAN FULLSCREEN PREZENTAČNÍ SCÉNA (4 SLIDY)
+       ======================================================================= -->
+  <main id="presentation-stage" class="hidden fixed inset-0 z-10 w-full h-full flex items-center justify-center p-4 sm:p-8 md:p-12 perspective-stage">
+
+    <!-- Horní progresní lišta přes celou šířku (tenká 3px linka) -->
+    <div class="fixed top-0 left-0 right-0 h-1 bg-white/5 z-30">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-purple-500 to-emerald-400 transition-all duration-500" style="width: 25%;"></div>
+    </div>
+
+    <!-- Nenápadný rohový indikátor slidu a tlačítko ukončení fullscreenu (mizí při nečinnosti) -->
+    <div id="minimal-hud" class="hud-fade fixed top-4 right-4 z-30 flex items-center gap-2 bg-slate-950/60 backdrop-blur-md border border-white/10 rounded-full px-3.5 py-1.5 text-xs font-mono-tech text-slate-300">
+      <span id="slide-counter" class="font-bold text-sky-300">01 / 04</span>
+      <span class="text-slate-600">|</span>
+      <button id="btn-exit-fullscreen" title="Ukončit prezentaci (ESC)" class="hover:text-white text-slate-400 transition cursor-pointer flex items-center gap-1">
+        <span>✕</span>
+        <span class="hidden sm:inline">Ukončit</span>
+      </button>
+    </div>
+
+    <!-- Spodní nenápadné šipky pro kliknutí/dotyk (mizí při nečinnosti) -->
+    <div id="bottom-nav-hud" class="hud-fade fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 bg-slate-950/55 backdrop-blur-md border border-white/10 rounded-full px-4 py-2">
+      <button id="btn-prev" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 active:scale-90 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Předchozí slide">
+        ←
+      </button>
+      <div id="nav-dots" class="flex items-center gap-2 px-1">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 transition-all"></span>
+        <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
+        <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
+        <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
+      </div>
+      <button id="btn-next" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 active:scale-90 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Další slide">
+        →
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE 1: ELON MUSK (Úvodní slide s vesmírnou lodí / letadlem a 3D kartou)
+         ===================================================================== -->
+    <article id="slide-0" class="slide-container tilt-card glass-surface relative w-full max-w-5xl rounded-3xl p-6 sm:p-12 md:p-16 overflow-hidden hidden">
+      <div class="card-glare"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <div class="lg:col-span-7 text-left">
+          <div class="stagger-item stagger-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-mono-tech text-xs font-bold tracking-widest uppercase mb-5">
+            KEYNOTE PROFILE • 01
+          </div>
+
+          <h2 class="stagger-item stagger-2 font-display text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-white leading-none mb-5">
+            Elon <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-400 shimmer-text">Musk</span>
+          </h2>
+
+          <p class="stagger-item stagger-3 font-display text-lg sm:text-2xl font-semibold text-sky-200/90 tracking-wide mb-6">
+            Vizionář • Technologický inovátor • Podnikatel
+          </p>
+
+          <div class="stagger-item stagger-4 flex flex-wrap gap-2.5 text-xs font-mono-tech text-slate-300">
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">🚀 SpaceX</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">⚡ Tesla</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">🧠 Neuralink</span>
+          </div>
         </div>
-        <div id="hud-my-hp-bars" class="grid grid-cols-10 gap-1 h-2.5"></div>
-      </div>
 
-      <div class="px-2 font-mono-tech font-black text-slate-500 text-xs sm:text-sm">VS</div>
+        <!-- Futuristický vektorový vizuál kosmické lodi / letadla & orbitální telemetrie -->
+        <div class="lg:col-span-5 flex items-center justify-center">
+          <div class="stagger-item stagger-3 relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-gradient-to-b from-sky-500/15 to-indigo-950/40 border border-sky-400/30 flex items-center justify-center shadow-[0_0_60px_rgba(56,189,248,0.2)] animate-float">
+            <!-- Orbitální prstence -->
+            <div class="absolute inset-4 rounded-full border border-dashed border-sky-400/30 animate-[spin_24s_linear_infinite]"></div>
+            <div class="absolute inset-10 rounded-full border border-indigo-400/25 animate-[spin_16s_linear_infinite_reverse]"></div>
 
-      <!-- Hráč 2 (Soupeř) -->
-      <div class="flex-1 text-right">
-        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold mb-1">
-          <span id="hud-opp-hp-text" class="font-mono-tech text-white">10/10 HP</span>
-          <span id="hud-opp-name" class="text-rose-400 truncate">Soupeř</span>
+            <!-- Stylizovaná raketa / proudové letadlo (odkaz na 1. slide z PPTX) -->
+            <svg class="w-40 h-40 sm:w-48 sm:h-48 drop-shadow-[0_0_25px_rgba(56,189,248,0.75)]" viewBox="0 0 200 200" fill="none">
+              <defs>
+                <linearGradient id="shipGrad" x1="30" y1="170" x2="170" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="50%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#ffffff"/>
+                </linearGradient>
+                <linearGradient id="flameGrad" x1="65" y1="135" x2="25" y2="175" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="50%" stop-color="#a855f7"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </linearGradient>
+              </defs>
+              <!-- Plazmová stopa motorů -->
+              <path d="M68 132 L22 178 L55 155 L42 172 L82 142 Z" fill="url(#flameGrad)"/>
+              <!-- Trup kosmické lodi / letadla -->
+              <path d="M168 32 C145 35, 105 55, 72 88 L45 92 L32 108 L62 114 L86 138 L92 168 L108 155 L112 128 C145 95, 165 55, 168 32 Z" fill="url(#shipGrad)" stroke="#e0f2fe" stroke-width="2"/>
+              <!-- Kokpit -->
+              <ellipse cx="128" cy="72" rx="14" ry="8" transform="rotate(-45 128 72)" fill="#020617" stroke="#7dd3fc" stroke-width="2"/>
+              <!-- Telemetrické body -->
+              <circle cx="168" cy="32" r="4" fill="#ffffff"/>
+            </svg>
+
+            <div class="absolute bottom-3 left-4 right-4 flex justify-between text-[10px] font-mono-tech text-sky-300/80">
+              <span>ALT: ORBITAL</span>
+              <span>MACH 25.0</span>
+            </div>
+          </div>
         </div>
-        <div id="hud-opp-hp-bars" class="grid grid-cols-10 gap-1 h-2.5"></div>
       </div>
-    </div>
+    </article>
 
-    <!-- Spodní ovládací prvky: Vlevo Joystick, Vpravo tlačítko HIT -->
-    <div class="w-full flex items-end justify-between pb-3 sm:pb-6 px-2 sm:px-8">
-      <!-- Virtuální Joystick (Levá strana) -->
-      <div id="joystick-zone" class="pointer-events-auto relative w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-slate-900/60 border-2 border-cyan-500/35 backdrop-blur-sm flex items-center justify-center shadow-lg">
-        <div class="w-3 h-3 rounded-full bg-cyan-500/30"></div>
-        <div id="joystick-knob" class="absolute w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 border-2 border-white/80 shadow-[0_0_20px_rgba(6,182,212,0.7)] pointer-events-none transition-transform duration-75"></div>
+    <!-- =====================================================================
+         SLIDE 2: BASIC INFO AND ACHIEVEMENTS + NEURALINK WAVE
+         ===================================================================== -->
+    <article id="slide-1" class="slide-container tilt-card glass-surface relative w-full max-w-5xl rounded-3xl p-6 sm:p-12 md:p-14 overflow-hidden hidden">
+      <div class="card-glare"></div>
+
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <div class="stagger-item stagger-1 font-mono-tech text-xs text-purple-400 font-bold tracking-widest uppercase mb-1">
+              PROFILE & NEURALINK INTERFACE • 02
+            </div>
+            <h2 class="stagger-item stagger-1 font-display text-3xl sm:text-5xl font-black text-white">
+              Basic info and achievements
+            </h2>
+          </div>
+
+          <!-- Vizuální odznak Neuralink (z 2. slidu PPTX) -->
+          <div class="stagger-item stagger-2 flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-900/90 border border-purple-400/40 shadow-[0_0_25px_rgba(168,85,247,0.25)]">
+            <svg class="w-9 h-7" viewBox="0 0 80 50" fill="none">
+              <path d="M8 36 L34 10 C38 6, 42 8, 43 14 L48 40 C49 45, 53 46, 57 42 L72 28 H22" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-display font-extrabold tracking-[0.22em] text-sm sm:text-base text-white">NEURALINK</span>
+          </div>
+        </div>
+
+        <!-- 3 hlavní body ze slidu 2 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="stagger-item stagger-2 p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-sky-400/50 transition">
+            <div class="text-2xl mb-2">🌍</div>
+            <div class="font-mono-tech text-[11px] text-sky-400 uppercase font-bold mb-1">Origin</div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">Born in South Africa</h3>
+            <p class="text-xs text-slate-400 mt-1.5">Pretoria, South Africa • Od prvních programů až po globální technologické impérium.</p>
+          </div>
+
+          <div class="stagger-item stagger-3 p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-400/50 transition">
+            <div class="text-2xl mb-2">💡</div>
+            <div class="font-mono-tech text-[11px] text-purple-400 uppercase font-bold mb-1">Role & Vision</div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">Entrepreneur, investor</h3>
+            <p class="text-xs text-slate-400 mt-1.5">Průkopník v oblasti elektromobility, umělé inteligence, kosmonautiky a neurotechnologií.</p>
+          </div>
+
+          <div class="stagger-item stagger-4 p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-emerald-400/50 transition">
+            <div class="text-2xl mb-2">🏢</div>
+            <div class="font-mono-tech text-[11px] text-emerald-400 uppercase font-bold mb-1">Leadership</div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">CEO of 3 companies</h3>
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-mono-tech text-[11px] font-bold">SpaceX</span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-mono-tech text-[11px] font-bold">Tesla</span>
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-mono-tech text-[11px] font-bold">xAI / Neuralink</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Živá animovaná mozková vlna Neuralink (Canvas) -->
+        <div class="stagger-item stagger-5 rounded-2xl bg-slate-950/80 border border-sky-500/25 p-3.5 relative overflow-hidden">
+          <div class="flex items-center justify-between text-[11px] font-mono-tech text-slate-400 mb-1.5 px-1">
+            <span class="text-sky-300 font-bold">● NEURALINK N1 SYNAPTIC TELEMETRY</span>
+            <span>BANDWIDTH: 1024 CHANNELS • ACTIVE</span>
+          </div>
+          <canvas id="neuralink-wave-canvas" class="w-full h-20 sm:h-24 block rounded-xl"></canvas>
+        </div>
       </div>
+    </article>
 
-      <!-- Nápověda pro PC uprostřed -->
-      <div class="hidden md:block text-[11px] font-mono-tech text-slate-400 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-        Pohyb: WASD / Šipky / Joystick • Útok: Mezerník / Tlačítko HIT
+    <!-- =====================================================================
+         SLIDE 3: NET WORTH OVER 800B $ -> 1 TRILLION (ANIMOVANÉ POČÍTADLO + GRAF)
+         ===================================================================== -->
+    <article id="slide-2" class="slide-container tilt-card glass-surface relative w-full max-w-5xl rounded-3xl p-6 sm:p-12 md:p-14 overflow-hidden hidden">
+      <div class="card-glare"></div>
+
+      <div class="relative z-10 text-center">
+        <div class="stagger-item stagger-1 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono-tech text-xs font-bold tracking-widest uppercase mb-4">
+          GLOBAL WEALTH MILESTONE • 03
+        </div>
+
+        <!-- Podnadpis přesně ze slidu 3 -->
+        <h2 class="stagger-item stagger-2 font-display text-2xl sm:text-4xl font-bold text-slate-200 mb-2">
+          Net worth over <span class="text-emerald-400 font-extrabold">800B $</span>
+        </h2>
+
+        <!-- Gigantický údaj 1 Trillion s animovaným počítadlem -->
+        <div class="stagger-item stagger-3 my-4 sm:my-6">
+          <div id="trillion-counter" class="font-display text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-amber-300 to-emerald-400 shimmer-text drop-shadow-[0_0_35px_rgba(16,185,129,0.45)]">
+            $1 Trillion
+          </div>
+          <div class="font-mono-tech text-xs sm:text-sm text-amber-300/90 mt-2 tracking-widest uppercase">
+            HISTORIC VALUATION TRAJECTORY • $1,000,000,000,000
+          </div>
+        </div>
+
+        <!-- Futuristický exponenciální graf růstu jmění -->
+        <div class="stagger-item stagger-4 max-w-3xl mx-auto mt-6 rounded-2xl bg-slate-950/80 border border-emerald-500/30 p-4 sm:p-5 text-left">
+          <div class="flex items-center justify-between text-xs font-mono-tech mb-3">
+            <span class="text-emerald-300 font-bold">📈 EXPONENTIAL NET WORTH GROWTH</span>
+            <span class="text-amber-300 font-bold">+800B $ ➔ $1 TRILLION</span>
+          </div>
+
+          <svg class="w-full h-32 sm:h-40 overflow-visible" viewBox="0 0 600 150">
+            <defs>
+              <linearGradient id="wealthFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+              </linearGradient>
+              <linearGradient id="wealthLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="65%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Horizontální mřížka -->
+            <line x1="0" y1="30" x2="600" y2="30" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="75" x2="600" y2="75" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="120" x2="600" y2="120" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4"/>
+
+            <!-- Výplň pod křivkou -->
+            <path d="M 10 135 Q 180 128, 320 95 T 585 15 L 585 140 L 10 140 Z" fill="url(#wealthFill)"/>
+
+            <!-- Hlavní křivka růstu -->
+            <path id="wealth-curve-path" d="M 10 135 Q 180 128, 320 95 T 585 15" fill="none" stroke="url(#wealthLine)" stroke-width="4.5" stroke-linecap="round"/>
+
+            <!-- Milník 800B $ -->
+            <circle cx="435" cy="52" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+            <text x="435" y="38" fill="#6ee7b7" font-size="12" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">800B $+</text>
+
+            <!-- Milník 1 Trillion -->
+            <circle cx="585" cy="15" r="8" fill="#fbbf24" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="550" y="10" fill="#fde68a" font-size="13" font-family="JetBrains Mono" font-weight="bold" text-anchor="end">$1 TRILLION</text>
+          </svg>
+        </div>
       </div>
+    </article>
 
-      <!-- Akční tlačítko HIT / BLAST (Pravá strana) -->
-      <button id="btn-hit" class="pointer-events-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-rose-500 to-red-700 active:scale-90 border-4 border-rose-300/70 shadow-[0_0_30px_rgba(244,63,94,0.65)] flex flex-col items-center justify-center text-white font-black tracking-wider cursor-pointer transition-transform">
-        <span id="btn-hit-icon" class="text-2xl sm:text-3xl mb-0.5">🗡️</span>
-        <span id="btn-hit-label" class="text-sm sm:text-base">HIT</span>
-      </button>
-    </div>
-  </div>
+    <!-- =====================================================================
+         SLIDE 4: THANK YOU FOR YOUR ATTENTION (ZÁVĚREČNÁ WARP SCÉNA)
+         ===================================================================== -->
+    <article id="slide-3" class="slide-container tilt-card glass-surface relative w-full max-w-4xl rounded-3xl p-8 sm:p-14 md:p-20 overflow-hidden text-center hidden">
+      <div class="card-glare"></div>
 
-  <!-- 4. OBRAZOVKA VÝSLEDKU DUELU (VÍTĚZSTVÍ / PORÁŽKA) -->
-  <div id="screen-gameover" class="hidden fixed inset-0 z-30 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-5">
-    <div class="max-w-sm w-full bg-slate-900 border-2 border-cyan-500/40 rounded-3xl p-7 text-center shadow-2xl">
-      <div id="gameover-emoji" class="text-5xl mb-3">🏆</div>
-      <h2 id="gameover-title" class="text-3xl font-black text-white mb-2">VÍTĚZSTVÍ!</h2>
-      <p id="gameover-desc" class="text-sm text-slate-300 mb-6">Porazil jsi soupeře v aréně.</p>
-      <button id="btn-back-queue" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black uppercase tracking-wider shadow-lg cursor-pointer">
-        ZPĚT DO QUEUE
-      </button>
-    </div>
-  </div>
+      <div class="relative z-10 flex flex-col items-center">
+        <div class="stagger-item stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-400/40 text-purple-300 font-mono-tech text-xs font-bold tracking-widest uppercase mb-6">
+          END OF TRANSMISSION • 04
+        </div>
 
-  <!-- FIREBASE + HERNÍ LOGIKA -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        <h2 class="stagger-item stagger-2 font-display text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-tight mb-6">
+          Thank you for<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-purple-400 to-amber-300 shimmer-text">
+            your attention
+          </span>
+        </h2>
+
+        <p class="stagger-item stagger-3 text-slate-300 text-sm sm:text-lg max-w-xl mb-10">
+          Elon Musk • SpaceX • Tesla • Neuralink • $1 Trillion Vision
+        </p>
+
+        <div class="stagger-item stagger-4 flex flex-wrap items-center justify-center gap-4">
+          <button id="btn-restart" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 active:scale-95 text-white font-display font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_30px_rgba(56,189,248,0.4)] transition cursor-pointer flex items-center gap-2">
+            <span>↺</span>
+            <span>Spustit prezentaci znovu</span>
+          </button>
+
+          <button id="btn-home" class="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 font-display font-bold text-sm sm:text-base uppercase tracking-wider transition cursor-pointer">
+            Úvodní obrazovka
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBÁLNÍ STAV PREZENTACE
+    // =========================================================================
+    const TOTAL_SLIDES = 4;
+    let currentSlide = 0;
+    let isPresenting = false;
+    let warpBoost = 0; // Zrychlení hvězd při přechodu mezi slidy nebo na 4. slidu
+    let dollarParticles = []; // Zlaté a zelené částice dolarů pro 3. slide
+
+    const launcherScreen = document.getElementById('launcher-screen');
+    const presentationStage = document.getElementById('presentation-stage');
+    const topProgressBar = document.getElementById('top-progress-bar');
+    const slideCounter = document.getElementById('slide-counter');
+    const navDotsContainer = document.getElementById('nav-dots');
 
     // =========================================================================
-    // 1. INICIALIZACE FIREBASE (PRO ONLINE MATCHMAKING A DUEL)
+    // 2. CLEAN FULLSCREEN API + SPUŠTĚNÍ PREZENTACE
     // =========================================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'dagger-duel-default';
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let firebaseReady = false;
-
-    async function initFirebase() {
+    async function enterCleanFullscreen() {
+      const el = document.documentElement;
       try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          auth = getAuth(app);
-          db = getFirestore(app);
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
-          }
-          firebaseReady = true;
-          startQueueListener();
+        if (!document.fullscreenElement && el.requestFullscreen) {
+          await el.requestFullscreen();
+        } else if (!document.webkitFullscreenElement && el.webkitRequestFullscreen) {
+          await el.webkitRequestFullscreen();
         }
       } catch (err) {
-        console.warn("Firebase offline fallback:", err);
+        // Fallback pokud prohlížeč nebo iframe blokuje nativní fullscreen
+        console.info('Fullscreen fallback active:', err);
       }
     }
 
-    // =========================================================================
-    // 2. STAV HRY A PROMĚNNÉ
-    // =========================================================================
-    let gamePhase = 'queue'; // 'queue' | 'naming' | 'playing' | 'gameover'
-    let isBotMode = false;
-    let inQueue = false;
-    let myUid = crypto.randomUUID();
-    let activeMatchId = null;
-    let playerSlot = 'p1'; // 'p1' nebo 'p2'
-    let unsubQueue = null;
-    let unsubMatch = null;
-    let lastSyncTime = 0;
+    async function exitCleanFullscreen() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          await document.webkitExitFullscreen();
+        }
+      } catch (err) {
+        console.info('Exit fullscreen fallback:', err);
+      }
+    }
 
-    // Herní entity v aréně (normalizované souřadnice 0..1)
-    const me = {
-      name: 'Hráč 1',
-      x: 0.25,
-      y: 0.5,
-      angle: 0,
-      hp: 10,
-      maxHp: 10,
-      isRhvx0: false,
-      lastAttackAt: 0,
-      swingProgress: 0
+    window.startPresentationAt = async function(slideIndex = 0) {
+      await enterCleanFullscreen();
+      isPresenting = true;
+      launcherScreen.classList.add('hidden');
+      presentationStage.classList.remove('hidden');
+      goToSlide(slideIndex, true);
+      resetHudInactivityTimer();
     };
 
-    const opp = {
-      name: 'Soupeř',
-      x: 0.75,
-      y: 0.5,
-      angle: Math.PI,
-      hp: 10,
-      maxHp: 10,
-      isRhvx0: false,
-      lastAttackAt: 0,
-      swingProgress: 0
-    };
-
-    // Vizuální efekty na plátně
-    let blasterBeams = [];
-    let slashArcs = [];
-    let floatingTexts = [];
-    let particles = [];
-
-    // Ovládání (Joystick + klávesnice)
-    const joyVec = { x: 0, y: 0 };
-    const keys = {};
-
-    // DOM Reference
-    const canvas = document.getElementById('arena-canvas');
-    const ctx = canvas.getContext('2d');
-    const screenQueue = document.getElementById('screen-queue');
-    const screenName = document.getElementById('screen-name');
-    const screenHud = document.getElementById('screen-hud');
-    const screenGameover = document.getElementById('screen-gameover');
-
-    const btnQueue = document.getElementById('btn-queue');
-    const queueStatusText = document.getElementById('queue-status-text');
-    const queueSubtext = document.getElementById('queue-subtext');
-    const inputNickname = document.getElementById('input-nickname');
-    const secretBadge = document.getElementById('secret-weapon-badge');
-
-    // =========================================================================
-    // 3. ONLINE QUEUE & MATCHMAKING (STATUS ?/2)
-    // =========================================================================
-    function startQueueListener() {
-      if (!firebaseReady || !currentUser) return;
-      myUid = currentUser.uid;
-      const queueCol = collection(db, 'artifacts', appId, 'public', 'data', 'duel_queue');
-
-      unsubQueue = onSnapshot(queueCol, async (snapshot) => {
-        if (gamePhase !== 'queue') return;
-
-        const now = Date.now();
-        const activePlayers = [];
-        snapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          // Ignorovat neaktivní záznamy starší než 45 sekund
-          if (data && now - (data.joinedAt || 0) < 45000) {
-            activePlayers.push({ id: docSnap.id, ...data });
-          }
-        });
-
-        // Seřadit podle času připojení
-        activePlayers.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
-
-        // Pokud už má někdo z nás přiřazený matchId, připojit se do něj
-        const myEntry = activePlayers.find(p => p.id === myUid);
-        if (myEntry && myEntry.matchId) {
-          inQueue = false;
-          enterNamingPhase(myEntry.matchId, myEntry.slot || 'p1', false);
-          return;
-        }
-
-        const displayCount = Math.min(2, activePlayers.length);
-        queueStatusText.textContent = `Status: ${displayCount}/2`;
-
-        if (inQueue) {
-          queueSubtext.textContent = displayCount < 2
-            ? 'Hledám soupeře v reálném čase...'
-            : 'Status: 2/2! Připravuji arénu...';
-        }
-
-        // Když jsou ve frontě alespoň 2 hráči, první z dvojice vytvoří zápas pro oba
-        if (inQueue && activePlayers.length >= 2) {
-          const p1 = activePlayers[0];
-          const p2 = activePlayers[1];
-          if (p1.id === myUid) {
-            const matchId = `match_${p1.id}_${p2.id}_${Date.now()}`;
-            const matchRef = doc(db, 'artifacts', appId, 'public', 'data', 'duel_matches', matchId);
-            await setDoc(matchRef, {
-              status: 'naming',
-              createdAt: Date.now(),
-              p1: { uid: p1.id, ready: false, name: '', x: 0.22, y: 0.5, angle: 0, hp: 10, isRhvx0: false, attackSeq: 0 },
-              p2: { uid: p2.id, ready: false, name: '', x: 0.78, y: 0.5, angle: Math.PI, hp: 10, isRhvx0: false, attackSeq: 0 }
-            });
-            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'duel_queue', p1.id), { matchId, slot: 'p1' });
-            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'duel_queue', p2.id), { matchId, slot: 'p2' });
-          }
-        }
-      }, (err) => {
-        console.warn("Queue snapshot error:", err);
-      });
+    function returnToLauncher() {
+      isPresenting = false;
+      exitCleanFullscreen();
+      presentationStage.classList.add('hidden');
+      launcherScreen.classList.remove('hidden');
+      warpBoost = 0;
     }
 
-    btnQueue.addEventListener('click', async () => {
-      if (!inQueue) {
-        inQueue = true;
-        btnQueue.textContent = 'IN QUEUE...';
-        btnQueue.classList.remove('from-cyan-500', 'to-blue-600');
-        btnQueue.classList.add('from-amber-500', 'to-orange-600');
-        queueStatusText.textContent = 'Status: 1/2';
-        queueSubtext.textContent = 'Čekání na druhého hráče (otevři hru v 2. okně nebo dej Rychlý test)...';
+    document.getElementById('btn-present').addEventListener('click', () => startPresentationAt(0));
+    document.getElementById('btn-exit-fullscreen').addEventListener('click', returnToLauncher);
+    document.getElementById('btn-home').addEventListener('click', returnToLauncher);
+    document.getElementById('btn-restart').addEventListener('click', () => goToSlide(0));
+    document.getElementById('btn-prev').addEventListener('click', () => prevSlide());
+    document.getElementById('btn-next').addEventListener('click', () => nextSlide());
 
-        if (firebaseReady && currentUser) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'duel_queue', myUid), {
-            uid: myUid,
-            joinedAt: Date.now(),
-            matchId: null
-          });
-        }
-      } else {
-        // Opuštění fronty
-        inQueue = false;
-        btnQueue.textContent = 'QUEUE';
-        btnQueue.classList.add('from-cyan-500', 'to-blue-600');
-        btnQueue.classList.remove('from-amber-500', 'to-orange-600');
-        queueStatusText.textContent = 'Status: 0/2';
-        queueSubtext.textContent = 'Klikni na QUEUE pro vstup do online fronty';
+    // =========================================================================
+    // 3. PŘEPÍNÁNÍ SLIDŮ A SPECIFICKÉ EFEKTY SLIDŮ
+    // =========================================================================
+    function goToSlide(index, instant = false) {
+      if (index < 0) index = 0;
+      if (index >= TOTAL_SLIDES) index = TOTAL_SLIDES - 1;
 
-        if (firebaseReady && currentUser) {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'duel_queue', myUid)).catch(() => {});
+      currentSlide = index;
+      warpBoost = instant ? 12 : 28; // Krátký warp-speed skok při změně slidu
+
+      // Skrýt všechny slidy a aktivovat vybraný s kaskádovou animací
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const el = document.getElementById(`slide-${i}`);
+        if (i === currentSlide) {
+          el.classList.remove('hidden');
+          // Resetovat animace kaskády
+          el.classList.remove('slide-active');
+          void el.offsetWidth;
+          el.classList.add('slide-active');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('slide-active');
         }
       }
-    });
 
-    // Tlačítko pro okamžitý test 2/2 bez nutnosti otevírat druhé okno
-    document.getElementById('btn-instant-bot').addEventListener('click', () => {
-      queueStatusText.textContent = 'Status: 2/2';
-      setTimeout(() => {
-        enterNamingPhase('local_bot_match', 'p1', true);
-      }, 280);
-    });
+      // Aktualizace progresního ukazatele a teček
+      const pct = ((currentSlide + 1) / TOTAL_SLIDES) * 100;
+      topProgressBar.style.width = `${pct}%`;
+      slideCounter.textContent = `0${currentSlide + 1} / 0${TOTAL_SLIDES}`;
 
-    // =========================================================================
-    // 4. VÝBĚR HERNÍHO JMÉNA & TAJNÝ EASTER EGG "rhvx0"
-    // =========================================================================
-    function enterNamingPhase(matchId, slot, botMode) {
-      gamePhase = 'naming';
-      activeMatchId = matchId;
-      playerSlot = slot;
-      isBotMode = botMode;
+      const dots = navDotsContainer.children;
+      for (let i = 0; i < dots.length; i++) {
+        if (i === currentSlide) {
+          dots[i].className = 'w-6 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] transition-all duration-300';
+        } else {
+          dots[i].className = 'w-2 h-2 rounded-full bg-white/25 transition-all duration-300';
+        }
+      }
 
-      screenQueue.classList.add('hidden');
-      screenName.classList.remove('hidden');
-      inputNickname.value = '';
-      secretBadge.classList.add('hidden');
-      document.getElementById('waiting-opponent-msg').classList.add('hidden');
-      inputNickname.focus();
-
-      // Odstranit se z fronty
-      if (firebaseReady && currentUser && !botMode) {
-        deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'duel_queue', myUid)).catch(() => {});
-        listenToMatch(matchId);
+      // Speciální spouštěče pro konkrétní slidy
+      if (currentSlide === 2) {
+        animateTrillionCounter();
+        spawnDollarBurst();
       }
     }
 
-    // Živá detekce jména rhvx0 při psaní
-    inputNickname.addEventListener('input', () => {
-      const val = inputNickname.value.trim();
-      if (val === 'rhvx0') {
-        secretBadge.classList.remove('hidden');
-      } else {
-        secretBadge.classList.add('hidden');
+    function nextSlide() {
+      if (currentSlide < TOTAL_SLIDES - 1) {
+        goToSlide(currentSlide + 1);
       }
-    });
+    }
 
-    document.getElementById('btn-ready').addEventListener('click', async () => {
-      const rawName = inputNickname.value.trim();
-      const chosenName = rawName.length > 0 ? rawName : 'Bojovník';
-      const hasBlaster = (chosenName === 'rhvx0');
-
-      me.name = chosenName;
-      me.isRhvx0 = hasBlaster;
-      me.hp = 10;
-      me.x = playerSlot === 'p1' ? 0.22 : 0.78;
-      me.y = 0.5;
-      me.angle = playerSlot === 'p1' ? 0 : Math.PI;
-
-      if (isBotMode) {
-        opp.name = 'ShadowBot';
-        opp.isRhvx0 = false;
-        opp.hp = 10;
-        opp.x = 0.78;
-        opp.y = 0.5;
-        opp.angle = Math.PI;
-        startDuelArena();
-      } else if (firebaseReady && activeMatchId) {
-        document.getElementById('waiting-opponent-msg').classList.remove('hidden');
-        const matchRef = doc(db, 'artifacts', appId, 'public', 'data', 'duel_matches', activeMatchId);
-        await updateDoc(matchRef, {
-          [`${playerSlot}.name`]: chosenName,
-          [`${playerSlot}.isRhvx0`]: hasBlaster,
-          [`${playerSlot}.ready`]: true,
-          [`${playerSlot}.hp`]: 10
-        });
+    function prevSlide() {
+      if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
       }
-    });
+    }
 
-    let lastOppAttackSeq = 0;
+    // Animované počítadlo k "$1 Trillion" na 3. slidu
+    let counterAnimId = null;
+    function animateTrillionCounter() {
+      const el = document.getElementById('trillion-counter');
+      if (!el) return;
+      if (counterAnimId) cancelAnimationFrame(counterAnimId);
 
-    function listenToMatch(matchId) {
-      const matchRef = doc(db, 'artifacts', appId, 'public', 'data', 'duel_matches', matchId);
-      const oppSlot = playerSlot === 'p1' ? 'p2' : 'p1';
+      const duration = 1450;
+      const startTime = performance.now();
 
-      unsubMatch = onSnapshot(matchRef, (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data();
-        const myData = data[playerSlot];
-        const oppData = data[oppSlot];
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        // Easing out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentBillions = Math.round(eased * 1000);
 
-        if (!myData || !oppData) return;
-
-        // Jakmile jsou oba hráči připraveni se jménem, spustit arénu
-        if (gamePhase === 'naming' && myData.ready && oppData.ready) {
-          opp.name = oppData.name || 'Soupeř';
-          opp.isRhvx0 = !!oppData.isRhvx0;
-          opp.hp = oppData.hp ?? 10;
-          opp.x = oppData.x ?? 0.78;
-          opp.y = oppData.y ?? 0.5;
-          startDuelArena();
+        if (currentBillions < 1000) {
+          el.textContent = `$${currentBillions} Billion`;
+        } else {
+          el.textContent = `$1 Trillion`;
         }
 
-        if (gamePhase === 'playing') {
-          // Aktualizace pozice a HP soupeře
-          opp.x = oppData.x;
-          opp.y = oppData.y;
-          opp.angle = oppData.angle;
-          opp.hp = oppData.hp;
-          opp.isRhvx0 = !!oppData.isRhvx0;
+        if (progress < 1) {
+          counterAnimId = requestAnimationFrame(step);
+        }
+      }
+      counterAnimId = requestAnimationFrame(step);
+    }
 
-          // Pokud mě soupeř zasáhl, aktualizovat moje HP
-          if (myData.hp < me.hp) {
-            const dmgTaken = me.hp - myData.hp;
-            me.hp = myData.hp;
-            spawnFloatingText(me.x, me.y - 0.05, `-${dmgTaken} HP`, '#f43f5e');
-            triggerScreenShake();
-            updateHudBars();
-          }
+    // =========================================================================
+    // 4. MAGNETICKÝ EFEKT TLAČÍTKA PREZENTOVAT + 3D TILT KARET (PC I MOBIL)
+    // =========================================================================
+    const magneticWrap = document.getElementById('magnetic-wrap');
+    const btnPresent = document.getElementById('btn-present');
 
-          // Vizuální efekt útoku soupeře
-          if ((oppData.attackSeq || 0) > lastOppAttackSeq) {
-            lastOppAttackSeq = oppData.attackSeq;
-            if (opp.isRhvx0) {
-              triggerBlasterEffect(opp, me, false);
-            } else {
-              opp.swingProgress = 1;
-              slashArcs.push({ x: opp.x, y: opp.y, angle: opp.angle, alpha: 1, color: '#fb7185' });
-            }
-          }
+    magneticWrap.addEventListener('mousemove', (e) => {
+      const rect = magneticWrap.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btnPresent.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px) scale(1.04)`;
+    });
 
-          updateHudBars();
+    magneticWrap.addEventListener('mouseleave', () => {
+      btnPresent.style.transform = `translate(0px, 0px) scale(1)`;
+    });
 
-          if (me.hp <= 0) {
-            endDuel(false);
-          } else if (opp.hp <= 0) {
-            endDuel(true);
-          }
+    // 3D Tilt efekt pro všechny slidy (myš na PC + náklon telefonu na mobilu)
+    const tiltCards = document.querySelectorAll('.tilt-card');
+
+    function applyTilt(normX, normY) {
+      // normX, normY v rozsahu -1 až 1
+      const maxTilt = 7.5;
+      const rotateY = normX * maxTilt;
+      const rotateX = -normY * maxTilt;
+      const glareX = (normX + 1) * 50;
+      const glareY = (normY + 1) * 50;
+
+      tiltCards.forEach(card => {
+        if (card.classList.contains('hidden')) return;
+        card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        const glare = card.querySelector('.card-glare');
+        if (glare) {
+          glare.style.opacity = '1';
+          glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.16), transparent 65%)`;
         }
       });
     }
 
-    // =========================================================================
-    // 5. SPUŠTĚNÍ 2D ARÉNY A ÚTOKY (10 HITŮ DÝKOU VS ONE-SHOT BLASTER)
-    // =========================================================================
-    function startDuelArena() {
-      gamePhase = 'playing';
-      screenName.classList.add('hidden');
-      screenHud.classList.remove('hidden');
+    window.addEventListener('mousemove', (e) => {
+      resetHudInactivityTimer();
+      if (!isPresenting) return;
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      applyTilt(nx, ny);
+    });
 
-      document.getElementById('hud-my-name').textContent = me.isRhvx0 ? `☢️ ${me.name}` : `🗡️ ${me.name}`;
-      document.getElementById('hud-opp-name').textContent = opp.isRhvx0 ? `☢️ ${opp.name}` : `🗡️ ${opp.name}`;
-
-      // Nastavit vzhled tlačítka útoku podle zbraně (Dýka vs Gigantický Blaster pro rhvx0)
-      const hitBtn = document.getElementById('btn-hit');
-      const hitIcon = document.getElementById('btn-hit-icon');
-      const hitLabel = document.getElementById('btn-hit-label');
-
-      if (me.isRhvx0) {
-        hitIcon.textContent = '🔫';
-        hitLabel.textContent = 'BLAST';
-        hitBtn.className = 'pointer-events-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-purple-700 active:scale-90 border-4 border-amber-200 shadow-[0_0_40px_rgba(245,158,11,0.9)] flex flex-col items-center justify-center text-white font-black tracking-wider cursor-pointer transition-transform';
-      } else {
-        hitIcon.textContent = '🗡️';
-        hitLabel.textContent = 'HIT';
-        hitBtn.className = 'pointer-events-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-rose-500 to-red-700 active:scale-90 border-4 border-rose-300/70 shadow-[0_0_30px_rgba(244,63,94,0.65)] flex flex-col items-center justify-center text-white font-black tracking-wider cursor-pointer transition-transform';
-      }
-
-      updateHudBars();
-    }
-
-    function updateHudBars() {
-      document.getElementById('hud-my-hp-text').textContent = `${Math.max(0, me.hp)}/10 HP`;
-      document.getElementById('hud-opp-hp-text').textContent = `${Math.max(0, opp.hp)}/10 HP`;
-
-      const myContainer = document.getElementById('hud-my-hp-bars');
-      const oppContainer = document.getElementById('hud-opp-hp-bars');
-      myContainer.innerHTML = '';
-      oppContainer.innerHTML = '';
-
-      for (let i = 1; i <= 10; i++) {
-        const seg1 = document.createElement('div');
-        seg1.className = `rounded-sm transition-all ${i <= me.hp ? 'bg-cyan-400 shadow-[0_0_8px_#22d3ee]' : 'bg-slate-800'}`;
-        myContainer.appendChild(seg1);
-
-        const seg2 = document.createElement('div');
-        seg2.className = `rounded-sm transition-all ${i <= opp.hp ? 'bg-rose-500 shadow-[0_0_8px_#f43f5e]' : 'bg-slate-800'}`;
-        oppContainer.appendChild(seg2);
-      }
-    }
-
-    let myAttackSeq = 0;
-
-    function performAttack() {
-      if (gamePhase !== 'playing') return;
-      const now = performance.now();
-      const cooldown = me.isRhvx0 ? 350 : 280;
-      if (now - me.lastAttackAt < cooldown) return;
-      me.lastAttackAt = now;
-      myAttackSeq++;
-
-      // Otočit se směrem k soupeři při útoku, pokud se hráč nehýbe
-      const dx = opp.x - me.x;
-      const dy = opp.y - me.y;
-      const dist = Math.hypot(dx, dy);
-
-      if (me.isRhvx0) {
-        // TAJNÝ GIGANTICKÝ BLASTER (ONE-SHOT!)
-        me.angle = Math.atan2(dy, dx);
-        triggerBlasterEffect(me, opp, true);
-        triggerScreenShake();
-
-        // Paprsek má obrovský dosah přes celou arénu a okamžitě one-shotne soupeře
-        const damage = 10;
-        opp.hp = 0;
-        spawnFloatingText(opp.x, opp.y - 0.06, 'ONE-SHOT! -10 HP', '#fbbf24');
-        createExplosion(opp.x, opp.y, '#fbbf24', 45);
-        updateHudBars();
-        syncMyState(true);
-
-        setTimeout(() => {
-          if (gamePhase === 'playing') endDuel(true);
-        }, 420);
-
-      } else {
-        // KLASICKÁ DÝKA (10 hitů = 1 damage za zásah)
-        me.swingProgress = 1;
-        slashArcs.push({ x: me.x, y: me.y, angle: me.angle, alpha: 1, color: '#22d3ee' });
-
-        // Dosah dýky v normalizovaných souřadnicích
-        const daggerRange = 0.14;
-        let hitLanded = false;
-
-        if (dist <= daggerRange) {
-          hitLanded = true;
-          opp.hp = Math.max(0, opp.hp - 1);
-          spawnFloatingText(opp.x, opp.y - 0.05, '-1 HP', '#38bdf8');
-          createExplosion(opp.x, opp.y, '#38bdf8', 14);
-          updateHudBars();
-
-          if (opp.hp <= 0) {
-            syncMyState(true);
-            setTimeout(() => {
-              if (gamePhase === 'playing') endDuel(true);
-            }, 300);
-            return;
-          }
-        }
-
-        syncMyState(hitLanded);
-      }
-    }
-
-    function triggerBlasterEffect(shooter, target, isMine) {
-      blasterBeams.push({
-        x1: shooter.x,
-        y1: shooter.y,
-        x2: target.x,
-        y2: target.y,
-        alpha: 1,
-        color: isMine ? '#f59e0b' : '#a855f7'
-      });
-    }
-
-    async function syncMyState(forceHitSync = false) {
-      if (isBotMode || !firebaseReady || !activeMatchId || gamePhase !== 'playing') return;
-      const now = performance.now();
-      if (!forceHitSync && now - lastSyncTime < 65) return;
-      lastSyncTime = now;
-
-      const matchRef = doc(db, 'artifacts', appId, 'public', 'data', 'duel_matches', activeMatchId);
-      const oppSlot = playerSlot === 'p1' ? 'p2' : 'p1';
-      const payload = {
-        [`${playerSlot}.x`]: me.x,
-        [`${playerSlot}.y`]: me.y,
-        [`${playerSlot}.angle`]: me.angle,
-        [`${playerSlot}.attackSeq`]: myAttackSeq
-      };
-      if (forceHitSync) {
-        payload[`${oppSlot}.hp`] = opp.hp;
-      }
-      updateDoc(matchRef, payload).catch(() => {});
-    }
-
-    function endDuel(iWon) {
-      if (gamePhase === 'gameover') return;
-      gamePhase = 'gameover';
-      screenHud.classList.add('hidden');
-      screenGameover.classList.remove('hidden');
-
-      const emoji = document.getElementById('gameover-emoji');
-      const title = document.getElementById('gameover-title');
-      const desc = document.getElementById('gameover-desc');
-
-      if (iWon) {
-        emoji.textContent = me.isRhvx0 ? '☢️' : '🏆';
-        title.textContent = 'VÍTĚZSTVÍ!';
-        desc.textContent = me.isRhvx0
-          ? `Gigantický blaster hráče ${me.name} okamžitě vymazal soupeře ${opp.name} z arény!`
-          : `Zasadil jsi 10. smrtící zásah dýkou a porazil hráče ${opp.name}!`;
-      } else {
-        emoji.textContent = '💀';
-        title.textContent = 'PORÁŽKA!';
-        desc.textContent = opp.isRhvx0
-          ? `Hráč ${opp.name} vytáhl tajný gigantický blaster a one-shotnul tě!`
-          : `Hráč ${opp.name} tě udolal na 10 zásahů dýkou.`;
-      }
-    }
-
-    document.getElementById('btn-back-queue').addEventListener('click', () => {
-      if (unsubMatch) { unsubMatch(); unsubMatch = null; }
-      gamePhase = 'queue';
-      inQueue = false;
-      isBotMode = false;
-      activeMatchId = null;
-
-      btnQueue.textContent = 'QUEUE';
-      btnQueue.classList.add('from-cyan-500', 'to-blue-600');
-      btnQueue.classList.remove('from-amber-500', 'to-orange-600');
-      queueStatusText.textContent = 'Status: 0/2';
-      queueSubtext.textContent = 'Klikni na QUEUE pro vstup do online fronty';
-
-      screenGameover.classList.add('hidden');
-      screenHud.classList.add('hidden');
-      screenName.classList.add('hidden');
-      screenQueue.classList.remove('hidden');
+    // Gyroskop na mobilních telefonech (DeviceOrientation)
+    window.addEventListener('deviceorientation', (e) => {
+      if (!isPresenting || e.gamma === null || e.beta === null) return;
+      const nx = Math.max(-1, Math.min(1, e.gamma / 30));
+      const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+      applyTilt(nx, ny);
     });
 
     // =========================================================================
-    // 6. OVLÁDÁNÍ: VIRTUÁLNÍ JOYSTICK (MOBIL + MYŠ) & KLÁVESNICE
+    // 5. OVLÁDÁNÍ KLÁVESNICÍ, KLIKNUTÍM A MOBILNÍM SWIPE GESTEM
     // =========================================================================
-    const joystickZone = document.getElementById('joystick-zone');
-    const joystickKnob = document.getElementById('joystick-knob');
-    let joyTouchId = null;
-    let joyDraggingMouse = false;
-
-    function handleJoystickMove(clientX, clientY) {
-      const rect = joystickZone.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const maxRadius = rect.width * 0.36;
-
-      let dx = clientX - centerX;
-      let dy = clientY - centerY;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist > maxRadius) {
-        dx = (dx / dist) * maxRadius;
-        dy = (dy / dist) * maxRadius;
-      }
-
-      joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-      joyVec.x = dx / maxRadius;
-      joyVec.y = dy / maxRadius;
-    }
-
-    function resetJoystick() {
-      joyTouchId = null;
-      joyDraggingMouse = false;
-      joyVec.x = 0;
-      joyVec.y = 0;
-      joystickKnob.style.transform = `translate(0px, 0px)`;
-    }
-
-    // Dotykové události pro mobil
-    joystickZone.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      const t = e.changedTouches[0];
-      joyTouchId = t.identifier;
-      handleJoystickMove(t.clientX, t.clientY);
-    }, { passive: false });
-
-    window.addEventListener('touchmove', (e) => {
-      if (joyTouchId === null) return;
-      for (let i = 0; i < e.changedTouches.length; i++) {
-        if (e.changedTouches[i].identifier === joyTouchId) {
-          handleJoystickMove(e.changedTouches[i].clientX, e.changedTouches[i].clientY);
-          break;
+    window.addEventListener('keydown', (e) => {
+      resetHudInactivityTimer();
+      if (!isPresenting) {
+        if (e.code === 'Enter' || e.code === 'Space') {
+          e.preventDefault();
+          startPresentationAt(0);
         }
+        return;
       }
-    }, { passive: false });
+
+      if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.code === 'ArrowLeft' || e.code === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.code === 'Escape') {
+        returnToLauncher();
+      }
+    });
+
+    // Dotyková gesta (Swipe doleva / doprava pro mobily a tablety)
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    window.addEventListener('touchstart', (e) => {
+      resetHudInactivityTimer();
+      if (!isPresenting) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
 
     window.addEventListener('touchend', (e) => {
-      for (let i = 0; i < e.changedTouches.length; i++) {
-        if (e.changedTouches[i].identifier === joyTouchId) {
-          resetJoystick();
-          break;
-        }
+      if (!isPresenting) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      // Horizontální swipe
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
       }
-    });
+    }, { passive: true });
 
-    // Ovládání joysticku myší na PC
-    joystickZone.addEventListener('mousedown', (e) => {
-      joyDraggingMouse = true;
-      handleJoystickMove(e.clientX, e.clientY);
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (joyDraggingMouse) handleJoystickMove(e.clientX, e.clientY);
-    });
-    window.addEventListener('mouseup', () => {
-      if (joyDraggingMouse) resetJoystick();
-    });
+    // Automatické skrývání HUD prvků při nečinnosti (Clean Fullscreen)
+    let hudTimer = null;
+    function resetHudInactivityTimer() {
+      const topHud = document.getElementById('minimal-hud');
+      const bottomHud = document.getElementById('bottom-nav-hud');
+      topHud.classList.remove('hud-hidden');
+      bottomHud.classList.remove('hud-hidden');
 
-    // Tlačítko HIT (dotyk i klik)
-    const btnHit = document.getElementById('btn-hit');
-    btnHit.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      performAttack();
-    }, { passive: false });
-    btnHit.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      performAttack();
-    });
-
-    // Klávesnice pro PC
-    window.addEventListener('keydown', (e) => {
-      keys[e.code] = true;
-      if (e.code === 'Space' && gamePhase === 'playing') {
-        e.preventDefault();
-        performAttack();
-      }
-    });
-    window.addEventListener('keyup', (e) => {
-      keys[e.code] = false;
-    });
-
-    // =========================================================================
-    // 7. HERNÍ SMYČKA, POHYB, BOT AI A VYKRESLOVÁNÍ ARÉNY
-    // =========================================================================
-    let botAttackCooldown = 0;
-
-    function updateSimulation() {
-      if (gamePhase !== 'playing') return;
-
-      // Kombinace joysticku a klávesnice
-      let vx = joyVec.x;
-      let vy = joyVec.y;
-      if (keys['KeyW'] || keys['ArrowUp']) vy -= 1;
-      if (keys['KeyS'] || keys['ArrowDown']) vy += 1;
-      if (keys['KeyA'] || keys['ArrowLeft']) vx -= 1;
-      if (keys['KeyD'] || keys['ArrowRight']) vx += 1;
-
-      const mag = Math.hypot(vx, vy);
-      if (mag > 0.08) {
-        const normX = vx / Math.max(1, mag);
-        const normY = vy / Math.max(1, mag);
-        const speed = 0.0065;
-        me.x = Math.max(0.06, Math.min(0.94, me.x + normX * speed));
-        me.y = Math.max(0.14, Math.min(0.86, me.y + normY * speed));
-        me.angle = Math.atan2(normY, normX);
-        syncMyState(false);
-      }
-
-      if (me.swingProgress > 0) me.swingProgress = Math.max(0, me.swingProgress - 0.12);
-      if (opp.swingProgress > 0) opp.swingProgress = Math.max(0, opp.swingProgress - 0.12);
-
-      // Lokální AI Bota v rychlém testovacím režimu
-      if (isBotMode && opp.hp > 0 && me.hp > 0) {
-        const dx = me.x - opp.x;
-        const dy = me.y - opp.y;
-        const dist = Math.hypot(dx, dy);
-        opp.angle = Math.atan2(dy, dx);
-
-        if (dist > 0.11) {
-          opp.x += (dx / dist) * 0.0038;
-          opp.y += (dy / dist) * 0.0038;
-        } else {
-          if (botAttackCooldown <= 0) {
-            botAttackCooldown = 55; // cca 1 útok za vteřinu
-            opp.swingProgress = 1;
-            slashArcs.push({ x: opp.x, y: opp.y, angle: opp.angle, alpha: 1, color: '#fb7185' });
-            me.hp = Math.max(0, me.hp - 1);
-            spawnFloatingText(me.x, me.y - 0.05, '-1 HP', '#f43f5e');
-            createExplosion(me.x, me.y, '#f43f5e', 10);
-            updateHudBars();
-
-            if (me.hp <= 0) {
-              endDuel(false);
-            }
-          }
-        }
-        if (botAttackCooldown > 0) botAttackCooldown--;
+      clearTimeout(hudTimer);
+      if (isPresenting) {
+        hudTimer = setTimeout(() => {
+          topHud.classList.add('hud-hidden');
+          bottomHud.classList.add('hud-hidden');
+        }, 2800);
       }
     }
 
-    function spawnFloatingText(nx, ny, text, color) {
-      floatingTexts.push({ x: nx, y: ny, text, color, alpha: 1 });
-    }
+    // =========================================================================
+    // 6. FULLSCREEN CANVAS EFEKTY (HVĚZDNÉ POLE, WARP-SPEED, DOLAROVÉ ČÁSTICE)
+    // =========================================================================
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let stars = [];
+    const STAR_COUNT = 220;
 
-    function createExplosion(nx, ny, color, count) {
-      for (let i = 0; i < count; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const spd = 0.002 + Math.random() * 0.008;
-        particles.push({
-          x: nx,
-          y: ny,
-          vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd,
-          alpha: 1,
-          color
+    function resizeFxCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      fxCanvas.width = window.innerWidth * dpr;
+      fxCanvas.height = window.innerHeight * dpr;
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: (Math.random() - 0.5) * 2000,
+          y: (Math.random() - 0.5) * 2000,
+          z: Math.random() * 1600 + 100,
+          color: Math.random() > 0.3 ? '#bae6fd' : '#c084fc'
+        });
+      }
+    }
+    initStars();
+
+    function spawnDollarBurst() {
+      dollarParticles = [];
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (let i = 0; i < 42; i++) {
+        dollarParticles.push({
+          x: Math.random() * w,
+          y: h + Math.random() * 200,
+          vy: -(1.5 + Math.random() * 3.2),
+          vx: (Math.random() - 0.5) * 1.4,
+          size: 14 + Math.random() * 14,
+          alpha: 0.4 + Math.random() * 0.6,
+          isGold: Math.random() > 0.45,
+          rot: (Math.random() - 0.5) * 0.5
         });
       }
     }
 
-    function triggerScreenShake() {
-      document.body.classList.remove('shake-arena');
-      void document.body.offsetWidth;
-      document.body.classList.add('shake-arena');
-    }
-
-    function resizeCanvas() {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function drawFighter(fighter, isMe) {
+    function renderBackgroundEffects() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const px = fighter.x * w;
-      const py = fighter.y * h;
-      const baseRadius = Math.min(w, h) * 0.032;
-      const r = Math.max(16, Math.min(26, baseRadius));
+      const cx = w / 2;
+      const cy = h / 2;
 
-      ctx.save();
-      ctx.translate(px, py);
+      fxCtx.clearRect(0, 0, w, h);
 
-      // Jméno a mini HP bar nad postavou
-      ctx.font = '800 12px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = fighter.isRhvx0 ? '#fbbf24' : (isMe ? '#67e8f9' : '#fda4af');
-      ctx.fillText(fighter.name, 0, -r - 16);
-
-      // Mini lišta životů nad postavou
-      const barW = 44;
-      const barH = 5;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-      ctx.fillRect(-barW / 2, -r - 11, barW, barH);
-      ctx.fillStyle = fighter.isRhvx0 ? '#f59e0b' : (isMe ? '#22d3ee' : '#f43f5e');
-      ctx.fillRect(-barW / 2, -r - 11, barW * (Math.max(0, fighter.hp) / 10), barH);
-
-      // Rotace postavy a zbraně
-      ctx.rotate(fighter.angle);
-
-      if (fighter.isRhvx0) {
-        // =====================================================
-        // GIGANTICKÝ BLASTER PRO HRÁČE SE JMÉNEM "rhvx0"
-        // =====================================================
-        ctx.save();
-        ctx.shadowBlur = 20;
-        ctx.shadowColor = '#f59e0b';
-        // Obří hlaveň blasteru
-        ctx.fillStyle = '#1e293b';
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(r * 0.3, -12, r * 2.1, 24, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        // Zářící plazmové jádro uvnitř blasteru
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(r * 0.6, -5, r * 1.5, 10);
-        ctx.restore();
+      // Jemná kosmická mlhovina na pozadí
+      const bgGrad = fxCtx.createRadialGradient(cx, cy, 40, cx, cy, Math.max(w, h) * 0.75);
+      if (isPresenting && currentSlide === 2) {
+        bgGrad.addColorStop(0, 'rgba(16, 185, 129, 0.14)');
+        bgGrad.addColorStop(0.5, 'rgba(6, 78, 59, 0.08)');
+        bgGrad.addColorStop(1, 'rgba(2, 4, 10, 0)');
+      } else if (isPresenting && currentSlide === 1) {
+        bgGrad.addColorStop(0, 'rgba(168, 85, 247, 0.14)');
+        bgGrad.addColorStop(0.5, 'rgba(14, 116, 144, 0.08)');
+        bgGrad.addColorStop(1, 'rgba(2, 4, 10, 0)');
       } else {
-        // =====================================================
-        // TAKTICKÁ DÝKA (10 HITŮ)
-        // =====================================================
-        const swingOffset = fighter.swingProgress > 0 ? Math.sin(fighter.swingProgress * Math.PI) * 1.1 : 0;
-        ctx.save();
-        ctx.rotate(swingOffset);
-        // Rukojeť
-        ctx.fillStyle = '#475569';
-        ctx.fillRect(r * 0.7, -3, 8, 6);
-        // Čepel dýky
-        ctx.beginPath();
-        ctx.moveTo(r * 0.7 + 8, -4);
-        ctx.lineTo(r * 0.7 + 28, 0);
-        ctx.lineTo(r * 0.7 + 8, 4);
-        ctx.closePath();
-        ctx.fillStyle = isMe ? '#e0f2fe' : '#ffe4e6';
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = isMe ? '#06b6d4' : '#f43f5e';
-        ctx.fill();
-        ctx.restore();
+        bgGrad.addColorStop(0, 'rgba(56, 189, 248, 0.13)');
+        bgGrad.addColorStop(0.5, 'rgba(79, 70, 229, 0.07)');
+        bgGrad.addColorStop(1, 'rgba(2, 4, 10, 0)');
       }
+      fxCtx.fillStyle = bgGrad;
+      fxCtx.fillRect(0, 0, w, h);
 
-      // Tělo bojovníka
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fillStyle = fighter.isRhvx0 ? '#78350f' : (isMe ? '#0891b2' : '#be123c');
-      ctx.shadowBlur = 16;
-      ctx.shadowColor = fighter.isRhvx0 ? '#f59e0b' : (isMe ? '#06b6d4' : '#f43f5e');
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = fighter.isRhvx0 ? '#fbbf24' : (isMe ? '#67e8f9' : '#fda4af');
-      ctx.stroke();
+      // Rychlost hvězd (na 4. slidu trvalý warp-speed efekt!)
+      const isFinalWarp = isPresenting && currentSlide === 3;
+      const baseSpeed = isFinalWarp ? 18 : 2.2;
+      if (warpBoost > 0) warpBoost *= 0.92;
+      const speed = baseSpeed + warpBoost;
 
-      ctx.restore();
-    }
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const prevZ = s.z;
+        s.z -= speed;
 
-    function renderLoop() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-
-      updateSimulation();
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Kybernetická mřížka arény
-      ctx.strokeStyle = 'rgba(6, 182, 212, 0.07)';
-      ctx.lineWidth = 1;
-      const step = 44;
-      for (let x = 0; x < w; x += step) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-      }
-      for (let y = 0; y < h; y += step) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-
-      // Středový kruh arény
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.24, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(6, 182, 212, 0.14)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      if (gamePhase === 'playing' || gamePhase === 'gameover') {
-        // Dosah dýky kolem hráče (jemný kruh, pokud nemá rhvx0 blaster)
-        if (!me.isRhvx0 && gamePhase === 'playing') {
-          ctx.beginPath();
-          ctx.arc(me.x * w, me.y * h, 0.14 * Math.min(w, h), 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(34, 211, 238, 0.12)';
-          ctx.setLineDash([4, 4]);
-          ctx.stroke();
-          ctx.setLineDash([]);
+        if (s.z <= 10) {
+          s.x = (Math.random() - 0.5) * 2000;
+          s.y = (Math.random() - 0.5) * 2000;
+          s.z = 1600;
+          continue;
         }
 
-        drawFighter(opp, false);
-        drawFighter(me, true);
+        const sx = (s.x / s.z) * 420 + cx;
+        const sy = (s.y / s.z) * 420 + cy;
+        const px = (s.x / prevZ) * 420 + cx;
+        const py = (s.y / prevZ) * 420 + cy;
+
+        if (sx < -50 || sx > w + 50 || sy < -50 || sy > h + 50) continue;
+
+        const size = Math.max(0.7, (1 - s.z / 1600) * 3.2);
+        const alpha = Math.min(1, (1 - s.z / 1600) * 1.2);
+
+        fxCtx.save();
+        fxCtx.globalAlpha = alpha;
+        if (speed > 6) {
+          // Warp čáry při přechodu nebo na 4. slidu
+          fxCtx.strokeStyle = s.color;
+          fxCtx.lineWidth = size;
+          fxCtx.beginPath();
+          fxCtx.moveTo(px, py);
+          fxCtx.lineTo(sx, sy);
+          fxCtx.stroke();
+        } else {
+          fxCtx.fillStyle = s.color;
+          fxCtx.beginPath();
+          fxCtx.arc(sx, sy, size, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
       }
 
-      // Animace švihu dýkou
-      for (let i = slashArcs.length - 1; i >= 0; i--) {
-        const s = slashArcs[i];
-        s.alpha -= 0.08;
-        if (s.alpha <= 0) { slashArcs.splice(i, 1); continue; }
-        ctx.save();
-        ctx.translate(s.x * w, s.y * h);
-        ctx.rotate(s.angle);
-        ctx.beginPath();
-        ctx.arc(0, 0, 44, -0.8, 0.8);
-        ctx.strokeStyle = s.color;
-        ctx.globalAlpha = s.alpha;
-        ctx.lineWidth = 5;
-        ctx.stroke();
-        ctx.restore();
+      // Zlaté a zelené částice dolarů ($) na 3. slidu (Net worth)
+      if (isPresenting && currentSlide === 2) {
+        if (dollarParticles.length < 30 && Math.random() < 0.25) {
+          dollarParticles.push({
+            x: Math.random() * w,
+            y: h + 20,
+            vy: -(1.4 + Math.random() * 2.5),
+            vx: (Math.random() - 0.5) * 1.2,
+            size: 14 + Math.random() * 14,
+            alpha: 0.75,
+            isGold: Math.random() > 0.45,
+            rot: (Math.random() - 0.5) * 0.4
+          });
+        }
+
+        for (let i = dollarParticles.length - 1; i >= 0; i--) {
+          const dp = dollarParticles[i];
+          dp.x += dp.vx;
+          dp.y += dp.vy;
+          dp.alpha -= 0.0035;
+
+          if (dp.y < -40 || dp.alpha <= 0) {
+            dollarParticles.splice(i, 1);
+            continue;
+          }
+
+          fxCtx.save();
+          fxCtx.translate(dp.x, dp.y);
+          fxCtx.rotate(dp.rot);
+          fxCtx.globalAlpha = Math.max(0, dp.alpha);
+          fxCtx.font = `900 ${Math.round(dp.size)}px "JetBrains Mono", monospace`;
+          fxCtx.fillStyle = dp.isGold ? '#fbbf24' : '#34d399';
+          fxCtx.fillText('$', 0, 0);
+          fxCtx.restore();
+        }
       }
 
-      // Animace GIGANTICKÉHO BLASTERU (rhvx0)
-      for (let i = blasterBeams.length - 1; i >= 0; i--) {
-        const b = blasterBeams[i];
-        b.alpha -= 0.04;
-        if (b.alpha <= 0) { blasterBeams.splice(i, 1); continue; }
-        ctx.save();
-        ctx.globalAlpha = b.alpha;
-        ctx.strokeStyle = b.color;
-        ctx.shadowBlur = 35;
-        ctx.shadowColor = b.color;
-        ctx.lineWidth = 28 * b.alpha;
-        ctx.beginPath();
-        ctx.moveTo(b.x1 * w, b.y1 * h);
-        ctx.lineTo(b.x2 * w, b.y2 * h);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 10 * b.alpha;
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Částice zásahů
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.alpha -= 0.03;
-        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.beginPath();
-        ctx.arc(p.x * w, p.y * h, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Plovoucí texty poškození
-      for (let i = floatingTexts.length - 1; i >= 0; i--) {
-        const ft = floatingTexts[i];
-        ft.y -= 0.0015;
-        ft.alpha -= 0.022;
-        if (ft.alpha <= 0) { floatingTexts.splice(i, 1); continue; }
-        ctx.save();
-        ctx.globalAlpha = ft.alpha;
-        ctx.font = '900 15px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = ft.color;
-        ctx.fillText(ft.text, ft.x * w, ft.y * h);
-        ctx.restore();
-      }
-
-      requestAnimationFrame(renderLoop);
+      requestAnimationFrame(renderBackgroundEffects);
     }
 
-    initFirebase();
-    requestAnimationFrame(renderLoop);
+    // =========================================================================
+    // 7. ŽIVÁ SINUSOIDA NEURALINK NA 2. SLIDU
+    // =========================================================================
+    const waveCanvas = document.getElementById('neuralink-wave-canvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    let wavePhase = 0;
+
+    function renderNeuralinkWave() {
+      if (isPresenting && currentSlide === 1 && waveCanvas) {
+        const rect = waveCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const dpr = window.devicePixelRatio || 1;
+          if (waveCanvas.width !== Math.round(rect.width * dpr)) {
+            waveCanvas.width = Math.round(rect.width * dpr);
+            waveCanvas.height = Math.round(rect.height * dpr);
+          }
+          waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const w = rect.width;
+          const h = rect.height;
+          const midY = h / 2;
+          wavePhase += 0.065;
+
+          waveCtx.clearRect(0, 0, w, h);
+
+          // Vykreslit 3 překrývající se synaptické vlny
+          const waves = [
+            { amp: 18, freq: 0.022, speed: 1.0, color: '#38bdf8', width: 2.5 },
+            { amp: 12, freq: 0.035, speed: -1.4, color: '#a855f7', width: 2.0 },
+            { amp: 7, freq: 0.055, speed: 2.1, color: '#34d399', width: 1.2 }
+          ];
+
+          waves.forEach(wv => {
+            waveCtx.beginPath();
+            waveCtx.strokeStyle = wv.color;
+            waveCtx.lineWidth = wv.width;
+            for (let x = 0; x <= w; x += 4) {
+              const envelope = Math.sin((x / w) * Math.PI); // Zúžení na krajích
+              const y = midY + Math.sin(x * wv.freq + wavePhase * wv.speed) * wv.amp * envelope;
+              if (x === 0) waveCtx.moveTo(x, y);
+              else waveCtx.lineTo(x, y);
+            }
+            waveCtx.stroke();
+          });
+        }
+      }
+      requestAnimationFrame(renderNeuralinkWave);
+    }
+
+    // Spuštění animačních smyček
+    requestAnimationFrame(renderBackgroundEffects);
+    requestAnimationFrame(renderNeuralinkWave);
   </script>
 </body>
 </html>
