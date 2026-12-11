@@ -377,17 +377,18 @@
       position: relative;
     }
 
-    /* Bezchybný 3D model postavy + 3D koruna */
+    /* Bezchybný 3D model s reálnou texturou skinu + 3D koruna */
     .scene-3d {
-      width: 180px;
-      height: 215px;
-      perspective: 900px;
+      width: 190px;
+      height: 225px;
+      perspective: 950px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
       touch-action: none;
       user-select: none;
+      padding-top: 14px;
     }
 
     .scene-3d:active {
@@ -420,7 +421,9 @@
       position: absolute;
       inset: 0;
       backface-visibility: visible;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background-repeat: no-repeat;
     }
 
     /* Koruna nad hlavou */
@@ -442,51 +445,37 @@
       clip-path: polygon(0% 100%, 0% 25%, 22% 62%, 50% 8%, 78% 62%, 100% 25%, 100% 100%);
     }
 
-    .crown-face.front  { transform: translateZ(16px); }
-    .crown-face.back   { transform: rotateY(180deg) translateZ(16px); }
-    .crown-face.left   { width: 32px; left: 6px; transform: rotateY(-90deg) translateZ(16px); }
-    .crown-face.right  { width: 32px; left: 6px; transform: rotateY(90deg) translateZ(16px); }
+    .crown-face.front  { transform: translateZ(17px); }
+    .crown-face.back   { transform: rotateY(180deg) translateZ(17px); }
+    .crown-face.left   { width: 34px; left: 5px; transform: rotateY(-90deg) translateZ(17px); }
+    .crown-face.right  { width: 34px; left: 5px; transform: rotateY(90deg) translateZ(17px); }
 
-    /* Hlava (36x36x36) */
+    /* Hlava (36x36x36) + Hat vrstva (38x38x38) */
     .head-3d {
       width: 36px;
       height: 36px;
       left: 30px;
       top: 0px;
     }
-    .head-3d .f-front  { width: 36px; height: 36px; transform: translateZ(18px); background: linear-gradient(180deg, #f5c29b, #e0a378); }
-    .head-3d .f-back   { width: 36px; height: 36px; transform: rotateY(180deg) translateZ(18px); background: linear-gradient(180deg, #5e246e, #3a1147); }
-    .head-3d .f-left   { width: 36px; height: 36px; transform: rotateY(-90deg) translateZ(18px); background: linear-gradient(180deg, #6f2b82, #451454); }
-    .head-3d .f-right  { width: 36px; height: 36px; transform: rotateY(90deg) translateZ(18px); background: linear-gradient(180deg, #6f2b82, #451454); }
-    .head-3d .f-top    { width: 36px; height: 36px; transform: rotateX(90deg) translateZ(18px); background: #7b3091; }
-    .head-3d .f-bottom { width: 36px; height: 36px; transform: rotateX(-90deg) translateZ(18px); background: #c58960; }
+    .head-3d .f-front  { width: 36px; height: 36px; transform: translateZ(18px); }
+    .head-3d .f-back   { width: 36px; height: 36px; transform: rotateY(180deg) translateZ(18px); }
+    .head-3d .f-left   { width: 36px; height: 36px; transform: rotateY(-90deg) translateZ(18px); }
+    .head-3d .f-right  { width: 36px; height: 36px; transform: rotateY(90deg) translateZ(18px); }
+    .head-3d .f-top    { width: 36px; height: 36px; transform: rotateX(90deg) translateZ(18px); }
+    .head-3d .f-bottom { width: 36px; height: 36px; transform: rotateX(-90deg) translateZ(18px); }
 
-    .face-eyes {
-      position: relative;
-      width: 100%;
-      height: 100%;
+    .hat-3d {
+      width: 38px;
+      height: 38px;
+      left: 29px;
+      top: -1px;
     }
-
-    .eye {
-      position: absolute;
-      top: 15px;
-      width: 6px;
-      height: 5px;
-      background: #fff;
-      box-shadow: inset -2px 0 0 #3b82f6;
-    }
-
-    .eye.left { left: 8px; }
-    .eye.right { right: 8px; }
-
-    .mouth {
-      position: absolute;
-      bottom: 8px;
-      left: 13px;
-      width: 10px;
-      height: 3px;
-      background: #9c5a3c;
-    }
+    .hat-3d .f-front  { width: 38px; height: 38px; transform: translateZ(19.2px); }
+    .hat-3d .f-back   { width: 38px; height: 38px; transform: rotateY(180deg) translateZ(19.2px); }
+    .hat-3d .f-left   { width: 38px; height: 38px; transform: rotateY(-90deg) translateZ(19.2px); }
+    .hat-3d .f-right  { width: 38px; height: 38px; transform: rotateY(90deg) translateZ(19.2px); }
+    .hat-3d .f-top    { width: 38px; height: 38px; transform: rotateX(90deg) translateZ(19.2px); }
+    .hat-3d .f-bottom { width: 38px; height: 38px; transform: rotateX(-90deg) translateZ(19.2px); }
 
     /* Trup (36x54x20) */
     .body-3d {
@@ -495,12 +484,12 @@
       left: 30px;
       top: 36px;
     }
-    .body-3d .f-front  { width: 36px; height: 54px; transform: translateZ(10px); background: linear-gradient(180deg, #ff2a5f, #8a1249); }
-    .body-3d .f-back   { width: 36px; height: 54px; transform: rotateY(180deg) translateZ(10px); background: linear-gradient(180deg, #c9184a, #590d22); }
-    .body-3d .f-left   { width: 20px; height: 54px; left: 8px; transform: rotateY(-90deg) translateZ(18px); background: linear-gradient(180deg, #a4133c, #4a0b1d); }
-    .body-3d .f-right  { width: 20px; height: 54px; left: 8px; transform: rotateY(90deg) translateZ(18px); background: linear-gradient(180deg, #a4133c, #4a0b1d); }
-    .body-3d .f-top    { width: 36px; height: 20px; top: 17px; transform: rotateX(90deg) translateZ(27px); background: #ff4d6d; }
-    .body-3d .f-bottom { width: 36px; height: 20px; top: 17px; transform: rotateX(-90deg) translateZ(27px); background: #3c091c; }
+    .body-3d .f-front  { width: 36px; height: 54px; transform: translateZ(10px); }
+    .body-3d .f-back   { width: 36px; height: 54px; transform: rotateY(180deg) translateZ(10px); }
+    .body-3d .f-left   { width: 20px; height: 54px; left: 8px; transform: rotateY(-90deg) translateZ(18px); }
+    .body-3d .f-right  { width: 20px; height: 54px; left: 8px; transform: rotateY(90deg) translateZ(18px); }
+    .body-3d .f-top    { width: 36px; height: 20px; top: 17px; transform: rotateX(90deg) translateZ(27px); }
+    .body-3d .f-bottom { width: 36px; height: 20px; top: 17px; transform: rotateX(-90deg) translateZ(27px); }
 
     /* Levá a pravá ruka (16x54x16) */
     .arm-left-3d, .arm-right-3d {
@@ -511,12 +500,12 @@
     .arm-left-3d { left: 14px; }
     .arm-right-3d { left: 66px; }
 
-    .arm-3d .f-front  { width: 16px; height: 54px; transform: translateZ(8px); background: linear-gradient(180deg, #ff6b35, #e6a97e); }
-    .arm-3d .f-back   { width: 16px; height: 54px; transform: rotateY(180deg) translateZ(8px); background: linear-gradient(180deg, #c85a32, #b87e56); }
-    .arm-3d .f-left   { width: 16px; height: 54px; transform: rotateY(-90deg) translateZ(8px); background: linear-gradient(180deg, #d9643a, #c78b62); }
-    .arm-3d .f-right  { width: 16px; height: 54px; transform: rotateY(90deg) translateZ(8px); background: linear-gradient(180deg, #d9643a, #c78b62); }
-    .arm-3d .f-top    { width: 16px; height: 16px; top: 19px; transform: rotateX(90deg) translateZ(27px); background: #ff7b00; }
-    .arm-3d .f-bottom { width: 16px; height: 16px; top: 19px; transform: rotateX(-90deg) translateZ(27px); background: #a9714a; }
+    .arm-3d .f-front  { width: 16px; height: 54px; transform: translateZ(8px); }
+    .arm-3d .f-back   { width: 16px; height: 54px; transform: rotateY(180deg) translateZ(8px); }
+    .arm-3d .f-left   { width: 16px; height: 54px; transform: rotateY(-90deg) translateZ(8px); }
+    .arm-3d .f-right  { width: 16px; height: 54px; transform: rotateY(90deg) translateZ(8px); }
+    .arm-3d .f-top    { width: 16px; height: 16px; top: 19px; transform: rotateX(90deg) translateZ(27px); }
+    .arm-3d .f-bottom { width: 16px; height: 16px; top: 19px; transform: rotateX(-90deg) translateZ(27px); }
 
     /* Levá a pravá noha (18x54x16) */
     .leg-left-3d, .leg-right-3d {
@@ -527,12 +516,12 @@
     .leg-left-3d { left: 30px; }
     .leg-right-3d { left: 48px; }
 
-    .leg-3d .f-front  { width: 18px; height: 54px; transform: translateZ(8px); background: linear-gradient(180deg, #3a0ca3, #240046); }
-    .leg-3d .f-back   { width: 18px; height: 54px; transform: rotateY(180deg) translateZ(8px); background: linear-gradient(180deg, #2b0978, #18002e); }
-    .leg-3d .f-left   { width: 16px; height: 54px; left: 1px; transform: rotateY(-90deg) translateZ(9px); background: linear-gradient(180deg, #320a8a, #1e0038); }
-    .leg-3d .f-right  { width: 16px; height: 54px; left: 1px; transform: rotateY(90deg) translateZ(9px); background: linear-gradient(180deg, #320a8a, #1e0038); }
-    .leg-3d .f-top    { width: 18px; height: 16px; top: 19px; transform: rotateX(90deg) translateZ(27px); background: #480ca8; }
-    .leg-3d .f-bottom { width: 18px; height: 16px; top: 19px; transform: rotateX(-90deg) translateZ(27px); background: #140026; }
+    .leg-3d .f-front  { width: 18px; height: 54px; transform: translateZ(8px); }
+    .leg-3d .f-back   { width: 18px; height: 54px; transform: rotateY(180deg) translateZ(8px); }
+    .leg-3d .f-left   { width: 16px; height: 54px; left: 1px; transform: rotateY(-90deg) translateZ(9px); }
+    .leg-3d .f-right  { width: 16px; height: 54px; left: 1px; transform: rotateY(90deg) translateZ(9px); }
+    .leg-3d .f-top    { width: 18px; height: 16px; top: 19px; transform: rotateX(90deg) translateZ(27px); }
+    .leg-3d .f-bottom { width: 18px; height: 16px; top: 19px; transform: rotateX(-90deg) translateZ(27px); }
 
     .floor-glow {
       width: 160px;
@@ -658,49 +647,19 @@
       box-shadow: 0 0 24px rgba(255, 209, 102, 0.28);
     }
 
-    /* Hlava hráče */
-    .mc-head {
+    /* Hlava hráče z reálného skinu */
+    .mc-head-img {
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      position: relative;
       flex-shrink: 0;
-      background: linear-gradient(180deg, #f3be96, #d99b70);
+      object-fit: cover;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #2b0938;
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .mc-head::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 11px;
-      border-radius: 7px 7px 0 0;
-      background: linear-gradient(90deg, #9d174d, #701a75);
-    }
-
-    .mc-head .h-eye-l,
-    .mc-head .h-eye-r {
-      position: absolute;
-      top: 15px;
-      width: 5px;
-      height: 5px;
-      background: #fff;
-      box-shadow: inset -1.5px 0 0 #3b82f6;
-    }
-
-    .mc-head .h-eye-l { left: 8px; }
-    .mc-head .h-eye-r { right: 8px; }
-
-    .mc-head .h-mouth {
-      position: absolute;
-      bottom: 7px;
-      left: 13px;
-      width: 10px;
-      height: 3px;
-      background: #8c4f35;
+      display: block;
     }
 
     .player-info {
@@ -773,11 +732,21 @@
       margin-bottom: 12px;
     }
 
+    .result-player-head-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
     .result-ign {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.05rem;
       font-weight: 800;
       color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .result-rows {
@@ -978,7 +947,7 @@
 
     <div class="hero-header">
       <h1 class="brand-title">HORYZONT TIERLIST</h1>
-      <p class="hero-subtitle">Oficiální žebříček hráčů · Trvalé záznamy · Archivace po 60 dnech</p>
+      <p class="hero-subtitle">Oficiální žebříček hráčů</p>
     </div>
 
     <!-- SEKCE: TIERLIST -->
@@ -1002,7 +971,7 @@
       <!-- S-Tier Champion Spotlight -->
       <div class="champion-section" id="champion-section"></div>
 
-      <!-- Přepínač tierů A-F (bez S) -->
+      <!-- Přepínač tierů A-F (bez S, protože S je nahoře) -->
       <div class="tier-selector-bar" id="tier-selector-bar">
         <button class="tier-pick-btn active" data-tier="A" onclick="selectTierColumn('A')">A TIER</button>
         <button class="tier-pick-btn" data-tier="B" onclick="selectTierColumn('B')">B TIER</button>
@@ -1131,7 +1100,7 @@
     };
 
     const TWO_MONTHS_MS = 60 * 24 * 60 * 60 * 1000;
-    const TIER_ORDER = ['S', 'A', 'B', 'C', 'D', 'F'];
+    const SKIN_CACHE = new Map();
 
     let state = {
       activeTab: 'tierlist',
@@ -1140,6 +1109,251 @@
       results: [],
       archive: []
     };
+
+    /* URL na reálnou hlavu hráče podle IGN (s automatickým fallbackem) */
+    function getHeadAvatarUrl(ign) {
+      const clean = encodeURIComponent((ign || 'Steve').trim() || 'Steve');
+      return `https://mc-heads.net/avatar/${clean}/64`;
+    }
+
+    function getFallbackHeadDataUri() {
+      const c = document.createElement('canvas');
+      c.width = 8;
+      c.height = 8;
+      const g = c.getContext('2d');
+      g.fillStyle = '#d99b70';
+      g.fillRect(0, 0, 8, 8);
+      g.fillStyle = '#5e246e';
+      g.fillRect(0, 0, 8, 2);
+      g.fillStyle = '#ffffff';
+      g.fillRect(1, 3, 2, 1);
+      g.fillRect(5, 3, 2, 1);
+      g.fillStyle = '#3b82f6';
+      g.fillRect(2, 3, 1, 1);
+      g.fillRect(5, 3, 1, 1);
+      g.fillStyle = '#8c4f35';
+      g.fillRect(3, 6, 2, 1);
+      return c.toDataURL();
+    }
+
+    const FALLBACK_HEAD_URI = getFallbackHeadDataUri();
+
+    function handleHeadError(imgEl, ign) {
+      const step = Number(imgEl.dataset.errStep || '0');
+      const clean = encodeURIComponent((ign || 'Steve').trim() || 'Steve');
+      if (step === 0) {
+        imgEl.dataset.errStep = '1';
+        imgEl.src = `https://minotar.net/helm/${clean}/64.png`;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_HEAD_URI;
+      }
+    }
+
+    /* Vygenerování výchozího 64x64 skinu (pro případ offline / nenalezeného nicku) */
+    function createDefaultSkinCanvas() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+
+      // Hlava (8,8 -> 16x16)
+      ctx.fillStyle = '#e5aa7d';
+      ctx.fillRect(8, 8, 8, 8);
+      ctx.fillStyle = '#cf9164';
+      ctx.fillRect(0, 8, 8, 8);
+      ctx.fillRect(16, 8, 8, 8);
+      ctx.fillRect(24, 8, 8, 8);
+      // Vlasy
+      ctx.fillStyle = '#4a154b';
+      ctx.fillRect(8, 0, 8, 8);
+      ctx.fillRect(8, 8, 8, 2);
+      ctx.fillRect(0, 8, 8, 5);
+      ctx.fillRect(16, 8, 8, 5);
+      ctx.fillRect(24, 8, 8, 7);
+      // Oči a ústa
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(9, 11, 2, 1);
+      ctx.fillRect(13, 11, 2, 1);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(10, 11, 1, 1);
+      ctx.fillRect(13, 11, 1, 1);
+      ctx.fillStyle = '#9c5a3c';
+      ctx.fillRect(11, 14, 2, 1);
+
+      // Trup (20,20)
+      ctx.fillStyle = '#d91e5b';
+      ctx.fillRect(20, 20, 8, 12);
+      ctx.fillStyle = '#a31243';
+      ctx.fillRect(16, 20, 4, 12);
+      ctx.fillRect(28, 20, 4, 12);
+      ctx.fillRect(32, 20, 8, 12);
+      ctx.fillStyle = '#ff6b35';
+      ctx.fillRect(23, 22, 2, 8);
+
+      // Pravá ruka (44,20) & Levá ruka (36,52)
+      const paintArm = (ox, oy) => {
+        ctx.fillStyle = '#ff5436';
+        ctx.fillRect(ox, oy, 16, 5);
+        ctx.fillStyle = '#e5aa7d';
+        ctx.fillRect(ox, oy + 5, 16, 7);
+      };
+      paintArm(40, 20);
+      paintArm(32, 52);
+
+      // Pravá noha (4,20) & Levá noha (20,52)
+      const paintLeg = (ox, oy) => {
+        ctx.fillStyle = '#2d0b4e';
+        ctx.fillRect(ox, oy, 16, 12);
+        ctx.fillStyle = '#160426';
+        ctx.fillRect(ox, oy + 10, 16, 2);
+      };
+      paintLeg(0, 20);
+      paintLeg(16, 52);
+
+      return c;
+    }
+
+    /* Načtení reálné 64x64 textury skinu hráče podle IGN */
+    function fetchRealSkinImage(ign) {
+      const key = (ign || 'Steve').trim().toLowerCase() || 'steve';
+      if (SKIN_CACHE.has(key)) {
+        return SKIN_CACHE.get(key);
+      }
+
+      const encoded = encodeURIComponent((ign || 'Steve').trim() || 'Steve');
+      const urls = [
+        `https://mc-heads.net/skin/${encoded}`,
+        `https://minotar.net/skin/${encoded}`
+      ];
+
+      const promise = new Promise((resolve) => {
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= urls.length) {
+            resolve(createDefaultSkinCanvas());
+            return;
+          }
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => {
+            idx++;
+            tryNext();
+          };
+          img.src = urls[idx];
+        };
+        tryNext();
+      });
+
+      SKIN_CACHE.set(key, promise);
+      return promise;
+    }
+
+    /* Extrakce konkrétní části UV mapy ze skinu do ostrého dataURL */
+    function sliceSkinRegion(sourceImg, sx, sy, sw, sh, flipX = false) {
+      const out = document.createElement('canvas');
+      out.width = sw * 8;
+      out.height = sh * 8;
+      const ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      if (flipX) {
+        ctx.translate(out.width, 0);
+        ctx.scale(-1, 1);
+      }
+
+      // Podpora pro starší 64x32 skiny
+      const srcH = sourceImg.naturalHeight || sourceImg.height || 64;
+      if (srcH === 32 && sy >= 32) {
+        // Mapování levé nohy / levé ruky ze 64x32 formátu
+        if (sx >= 16 && sx < 32) {
+          sx = sx - 16;
+          sy = sy - 32;
+        } else if (sx >= 32 && sx < 48) {
+          sx = sx + 8;
+          sy = sy - 32;
+        }
+      }
+
+      ctx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, out.width, out.height);
+      return out.toDataURL();
+    }
+
+    /* Aplikace skutečné textury skinu na všechny 3D stěny postavy */
+    async function applyRealSkinTo3DModel(ign) {
+      const pivot = document.getElementById('champion-avatar-pivot');
+      if (!pivot) return;
+
+      const skinImg = await fetchRealSkinImage(ign);
+      // Ověříme, že je v DOM stále stejný šampion
+      const currentPivot = document.getElementById('champion-avatar-pivot');
+      if (!currentPivot || currentPivot.dataset.ign !== ign) return;
+
+      const setFace = (selector, sx, sy, sw, sh, flipX = false) => {
+        const el = currentPivot.querySelector(selector);
+        if (!el) return;
+        const uri = sliceSkinRegion(skinImg, sx, sy, sw, sh, flipX);
+        el.style.backgroundImage = `url("${uri}")`;
+        el.style.backgroundSize = '100% 100%';
+      };
+
+      // Hlava (základní vrstva)
+      setFace('.head-3d .f-right',  0,  8, 8, 8);
+      setFace('.head-3d .f-front',  8,  8, 8, 8);
+      setFace('.head-3d .f-left',   16, 8, 8, 8);
+      setFace('.head-3d .f-back',   24, 8, 8, 8);
+      setFace('.head-3d .f-top',    8,  0, 8, 8);
+      setFace('.head-3d .f-bottom', 16, 0, 8, 8);
+
+      // Hlava (2. vrstva - vlasy / helma / brýle)
+      setFace('.hat-3d .f-right',  32, 8, 8, 8);
+      setFace('.hat-3d .f-front',  40, 8, 8, 8);
+      setFace('.hat-3d .f-left',   48, 8, 8, 8);
+      setFace('.hat-3d .f-back',   56, 8, 8, 8);
+      setFace('.hat-3d .f-top',    40, 0, 8, 8);
+      setFace('.hat-3d .f-bottom', 48, 0, 8, 8);
+
+      // Trup
+      setFace('.body-3d .f-right',  16, 20, 4, 12);
+      setFace('.body-3d .f-front',  20, 20, 8, 12);
+      setFace('.body-3d .f-left',   28, 20, 4, 12);
+      setFace('.body-3d .f-back',   32, 20, 8, 12);
+      setFace('.body-3d .f-top',    20, 16, 8, 4);
+      setFace('.body-3d .f-bottom', 28, 16, 8, 4);
+
+      // Pravá ruka postavy (z pohledu diváka vlevo)
+      setFace('.arm-left-3d .f-right',  40, 20, 4, 12);
+      setFace('.arm-left-3d .f-front',  44, 20, 4, 12);
+      setFace('.arm-left-3d .f-left',   48, 20, 4, 12);
+      setFace('.arm-left-3d .f-back',   52, 20, 4, 12);
+      setFace('.arm-left-3d .f-top',    44, 16, 4, 4);
+      setFace('.arm-left-3d .f-bottom', 48, 16, 4, 4);
+
+      // Levá ruka postavy (z pohledu diváka vpravo)
+      setFace('.arm-right-3d .f-right',  32, 52, 4, 12);
+      setFace('.arm-right-3d .f-front',  36, 52, 4, 12);
+      setFace('.arm-right-3d .f-left',   40, 52, 4, 12);
+      setFace('.arm-right-3d .f-back',   44, 52, 4, 12);
+      setFace('.arm-right-3d .f-top',    36, 48, 4, 4);
+      setFace('.arm-right-3d .f-bottom', 40, 48, 4, 4);
+
+      // Pravá noha postavy (z pohledu diváka vlevo)
+      setFace('.leg-left-3d .f-right',  0,  20, 4, 12);
+      setFace('.leg-left-3d .f-front',  4,  20, 4, 12);
+      setFace('.leg-left-3d .f-left',   8,  20, 4, 12);
+      setFace('.leg-left-3d .f-back',   12, 20, 4, 12);
+      setFace('.leg-left-3d .f-top',    4,  16, 4, 4);
+      setFace('.leg-left-3d .f-bottom', 8,  16, 4, 4);
+
+      // Levá noha postavy (z pohledu diváka vpravo)
+      setFace('.leg-right-3d .f-right',  16, 52, 4, 12);
+      setFace('.leg-right-3d .f-front',  20, 52, 4, 12);
+      setFace('.leg-right-3d .f-left',   24, 52, 4, 12);
+      setFace('.leg-right-3d .f-back',   28, 52, 4, 12);
+      setFace('.leg-right-3d .f-top',    20, 48, 4, 4);
+      setFace('.leg-right-3d .f-bottom', 24, 48, 4, 4);
+    }
 
     function loadState() {
       try {
@@ -1342,7 +1556,7 @@
         </div>
         <div class="champion-stage">
           <div class="scene-3d" id="champion-scene-3d" title="Táhnutím otočíš 3D model">
-            <div class="avatar-pivot auto-spin" id="champion-avatar-pivot">
+            <div class="avatar-pivot auto-spin" id="champion-avatar-pivot" data-ign="${escapeAttr(champ.testee)}">
               <div class="box-3d crown-3d">
                 <div class="crown-face front"></div>
                 <div class="crown-face back"></div>
@@ -1351,13 +1565,16 @@
               </div>
 
               <div class="box-3d head-3d">
-                <div class="box-face f-front">
-                  <div class="face-eyes">
-                    <span class="eye left"></span>
-                    <span class="eye right"></span>
-                    <span class="mouth"></span>
-                  </div>
-                </div>
+                <div class="box-face f-front"></div>
+                <div class="box-face f-back"></div>
+                <div class="box-face f-left"></div>
+                <div class="box-face f-right"></div>
+                <div class="box-face f-top"></div>
+                <div class="box-face f-bottom"></div>
+              </div>
+
+              <div class="box-3d hat-3d">
+                <div class="box-face f-front"></div>
                 <div class="box-face f-back"></div>
                 <div class="box-face f-left"></div>
                 <div class="box-face f-right"></div>
@@ -1417,6 +1634,7 @@
         </div>
       `;
 
+      applyRealSkinTo3DModel(champ.testee);
       bind3DDrag();
     }
 
@@ -1473,13 +1691,16 @@
 
       grid.innerHTML = list.map((p, idx) => {
         const isHi = highlightIgn && p.testee.toLowerCase() === highlightIgn.toLowerCase();
+        const headUrl = getHeadAvatarUrl(p.testee);
         return `
           <div class="player-card ${isHi ? 'highlighted' : ''}" data-ign="${escapeAttr(p.testee)}">
-            <div class="mc-head">
-              <span class="h-eye-l"></span>
-              <span class="h-eye-r"></span>
-              <span class="h-mouth"></span>
-            </div>
+            <img
+              class="mc-head-img"
+              src="${headUrl}"
+              alt="${escapeAttr(p.testee)}"
+              loading="lazy"
+              onerror="handleHeadError(this, '${escapeAttr(p.testee)}')"
+            />
             <div class="player-info">
               <div class="player-ign">${escapeHtml(p.testee)}</div>
               <div class="player-sub">#${idx + 1} · Skóre: ${escapeHtml(p.score)}</div>
@@ -1506,15 +1727,24 @@
         return;
       }
 
-      dropdown.innerHTML = matches.map(m => `
-        <div class="search-item" onclick="jumpToPlayer('${escapeAttr(m.testee)}', '${m.tier}')">
-          <div class="search-item-left">
-            <div class="mc-head" style="width:28px;height:28px;"></div>
-            <span style="font-weight:700;">${escapeHtml(m.testee)}</span>
+      dropdown.innerHTML = matches.map(m => {
+        const headUrl = getHeadAvatarUrl(m.testee);
+        return `
+          <div class="search-item" onclick="jumpToPlayer('${escapeAttr(m.testee)}', '${m.tier}')">
+            <div class="search-item-left">
+              <img
+                class="mc-head-img"
+                style="width:28px;height:28px;"
+                src="${headUrl}"
+                alt="${escapeAttr(m.testee)}"
+                onerror="handleHeadError(this, '${escapeAttr(m.testee)}')"
+              />
+              <span style="font-weight:700;">${escapeHtml(m.testee)}</span>
+            </div>
+            <span class="tier-pill">${m.tier} TIER</span>
           </div>
-          <span class="tier-pill">${m.tier} TIER</span>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       dropdown.classList.add('open');
     }
 
@@ -1666,19 +1896,32 @@
         return;
       }
 
-      grid.innerHTML = state.results.map(r => `
-        <article class="result-embed">
-          <div class="result-embed-top">
-            <div class="result-ign">${escapeHtml(r.testee)}</div>
-            <span class="tier-pill">${escapeHtml(r.tier)} TIER</span>
-          </div>
-          <div class="result-rows">
-            <div>Tester: <strong>${escapeHtml(r.tester)}</strong></div>
-            <div>Skóre: <strong>${escapeHtml(r.score)}</strong></div>
-          </div>
-          <div class="result-id-footer">ID: ${escapeHtml(r.id)}</div>
-        </article>
-      `).join('');
+      grid.innerHTML = state.results.map(r => {
+        const headUrl = getHeadAvatarUrl(r.testee);
+        return `
+          <article class="result-embed">
+            <div class="result-embed-top">
+              <div class="result-player-head-row">
+                <img
+                  class="mc-head-img"
+                  style="width:30px;height:30px;"
+                  src="${headUrl}"
+                  alt="${escapeAttr(r.testee)}"
+                  loading="lazy"
+                  onerror="handleHeadError(this, '${escapeAttr(r.testee)}')"
+                />
+                <div class="result-ign">${escapeHtml(r.testee)}</div>
+              </div>
+              <span class="tier-pill">${escapeHtml(r.tier)} TIER</span>
+            </div>
+            <div class="result-rows">
+              <div>Tester: <strong>${escapeHtml(r.tester)}</strong></div>
+              <div>Skóre: <strong>${escapeHtml(r.score)}</strong></div>
+            </div>
+            <div class="result-id-footer">ID: ${escapeHtml(r.id)}</div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderPrivateHistory() {
